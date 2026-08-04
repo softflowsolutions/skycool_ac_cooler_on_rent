@@ -199,7 +199,7 @@ export function PWAInstallModal() {
       {/* Backdrop */}
       <div
         onClick={close}
-        className="absolute inset-0 bg-sky-950/60 backdrop-blur-sm animate-[fadeIn_0.3s_ease-out]"
+        className="absolute inset-0 bg-brand/60 backdrop-blur-sm animate-[fadeIn_0.3s_ease-out]"
         aria-hidden="true"
       />
 
@@ -215,24 +215,24 @@ export function PWAInstallModal() {
           animation: 'pwaModalIn 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
         }}
       >
-        {/* Solid header */}
-        <div className="relative bg-gray-900 px-5 sm:px-6 pt-5 sm:pt-8 pb-12 sm:pb-14 text-white">
+        {/* Solid header — brand navy gradient */}
+        <div className="relative bg-gradient-to-br from-brand to-brand-dark px-5 sm:px-6 pt-5 sm:pt-8 pb-6 sm:pb-8 text-white">
           <button
             ref={closeButtonRef}
             onClick={close}
-            className="absolute top-3 right-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/20 text-white hover:bg-white/30 focus:outline-none focus:ring-2 focus:ring-white/60"
+            className="absolute top-3 right-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25 focus:outline-none focus:ring-2 focus:ring-white/60 transition-colors"
             aria-label="Close install dialog"
           >
             <X className="h-4 w-4" />
           </button>
 
           <div className="flex items-center gap-3 pr-10">
-            <div className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-2xl bg-accent ring-1 ring-accent-dark backdrop-blur shrink-0">
-              <Smartphone className="h-5 w-5 sm:h-6 sm:w-6 text-brand" />
+            <div className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/30 backdrop-blur shrink-0">
+              <Smartphone className="h-5 w-5 sm:h-6 sm:w-6 text-white" />
             </div>
             <div className="min-w-0">
               <p className="text-[10px] sm:text-xs uppercase tracking-widest text-white/80 font-semibold">
-                Rent BigBazar
+                AC Cooler on Rent
               </p>
               <h2
                 id="pwa-modal-title"
@@ -245,52 +245,47 @@ export function PWAInstallModal() {
         </div>
 
         {/* Body */}
-        <div className="px-4 sm:px-6 -mt-7">
-          <div className="rounded-2xl bg-white p-4 sm:p-5 shadow-lg ring-1 ring-gray-100">
-            <p
-              id="pwa-modal-desc"
-              className="text-[13px] sm:text-sm text-gray-600 leading-relaxed"
+        <div className="px-5 sm:px-6 pt-5 sm:pt-6 pb-5 sm:pb-6">
+          <p
+            id="pwa-modal-desc"
+            className="text-sm text-gray-700 leading-relaxed"
+          >
+            Get instant access to AC &amp; Fridge rentals — no app store
+            needed. Works offline once installed.
+          </p>
+
+          <ul className="mt-4 space-y-2">
+            <Benefit icon={<Wifi className="h-3.5 w-3.5" />} text="Works offline" />
+            <Benefit icon={<Zap className="h-3.5 w-3.5" />} text="Instant access from your home screen" />
+            <Benefit icon={<Download className="h-3.5 w-3.5" />} text="No app store needed — installs in seconds" />
+          </ul>
+
+          <div className="mt-5 flex flex-col sm:flex-row gap-2">
+            <button
+              onClick={handleInstall}
+              disabled={!installable}
+              className={cn(
+                'flex-1 inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 font-bold text-sm transition',
+                installable
+                  ? 'bg-brand text-white hover:bg-brand-dark shadow-md hover:shadow-lg'
+                  : 'bg-gray-100 text-gray-500 cursor-not-allowed border border-gray-200'
+              )}
             >
-              Get instant access to AC &amp; Fridge rentals — no app store
-              needed. Works offline once installed.
-            </p>
-
-            <ul className="mt-4 space-y-2">
-              <Benefit icon={<Wifi className="h-3.5 w-3.5" />} text="Works offline" />
-              <Benefit icon={<Zap className="h-3.5 w-3.5" />} text="Instant access from your home screen" />
-              <Benefit icon={<Download className="h-3.5 w-3.5" />} text="No app store needed — installs in seconds" />
-            </ul>
-
-            <div className="mt-5 flex flex-col sm:flex-row gap-2">
-              <button
-                onClick={handleInstall}
-                disabled={!installable}
-                className={cn(
-                  'flex-1 inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 font-bold text-sm transition',
-                  installable
-                    ? 'bg-accent text-brand hover:bg-accent-dark shadow-md hover:shadow-lg'
-                    : 'bg-gray-100 text-gray-500 cursor-not-allowed border border-gray-200'
-                )}
-              >
-                <Download className="h-4 w-4" />
-                {installable ? 'Install App' : 'Use browser menu to install'}
-              </button>
-              <button
-                onClick={close}
-                className="inline-flex items-center justify-center rounded-xl px-4 py-3 font-semibold text-sm text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-accent"
-              >
-                Maybe Later
-              </button>
-            </div>
-
-            <p className="mt-3 text-center text-[11px] text-gray-400">
-              Free • Lightweight • No tracking
-            </p>
+              <Download className="h-4 w-4" />
+              {installable ? 'Install App' : 'Use browser menu to install'}
+            </button>
+            <button
+              onClick={close}
+              className="inline-flex items-center justify-center rounded-xl px-4 py-3 font-semibold text-sm text-brand bg-brand-50 hover:bg-brand-100 focus:outline-none focus:ring-2 focus:ring-brand transition-colors"
+            >
+              Maybe Later
+            </button>
           </div>
-        </div>
 
-        {/* Bottom safe area */}
-        <div className="h-2 bg-white" />
+          <p className="mt-3 text-center text-[11px] text-gray-400">
+            Free • Lightweight • No tracking
+          </p>
+        </div>
       </div>
     </div>
   );
@@ -304,8 +299,8 @@ function Benefit({
   text: string;
 }) {
   return (
-    <li className="flex items-center gap-3 text-sm text-gray-700">
-      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-accent-50 text-brand ring-1 ring-accent-100">
+    <li className="flex items-center gap-3 text-sm text-gray-800">
+      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-white shadow-sm shrink-0">
         {icon}
       </span>
       <span className="font-medium">{text}</span>

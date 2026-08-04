@@ -95,7 +95,7 @@ export function Header() {
             <div className="hidden lg:flex items-center gap-3">
               <a
                 href={generateCallLink(SITE_CONFIG.phone)}
-                className="inline-flex items-center gap-2 bg-accent hover:bg-accent-dark text-brand rounded-md px-4 py-2 text-sm font-bold transition-colors"
+                className="inline-flex items-center gap-2 bg-brand hover:bg-brand-dark text-white rounded-md px-4 py-2 text-sm font-bold transition-colors"
                 aria-label={`Call ${SITE_CONFIG.name}`}
               >
                 <Phone className="h-4 w-4" />
@@ -188,7 +188,7 @@ export function Header() {
               <div className="space-y-2">
                 <a
                   href={generateCallLink(SITE_CONFIG.phone)}
-                  className="flex items-center justify-center gap-2 w-full bg-accent text-brand rounded-xl py-3 font-bold"
+                  className="flex items-center justify-center gap-2 w-full bg-brand text-white rounded-xl py-3 font-bold"
                 >
                   <Phone className="h-4 w-4" />
                   Call: {SITE_CONFIG.phone.replace('+91', '+91 ')}

@@ -1,15 +1,15 @@
 export const SITE_CONFIG = {
-  name: 'Rent BigBazar',
-  shortName: 'Rent BigBazar',
-  tagline: 'Rent BigBazar — Rent More, Save More',
+  name: 'AC Cooler on Rent',
+  shortName: 'AC Cooler on Rent',
+  tagline: 'AC Cooler on Rent — Cool Comfort, On Demand',
   description:
-    'Rent ACs and home appliances across India with Rent BigBazar. Window, split, inverter, tower, cassette and ductable ACs on affordable monthly plans. Zero deposit, free delivery and installation.',
-  url: 'https://rentbigbazar.com',
-  email: 'support@rentbigbazar.com',
-  adminEmail: 'support@rentbigbazar.com',
+    'Rent ACs and air coolers across India with AC Cooler on Rent. Window, split, inverter, tower, cassette and ductable ACs plus desert and personal air coolers on affordable monthly plans. Zero deposit, free delivery and installation.',
+  url: 'https://accooleronrent.com',
+  email: 'support@accooleronrent.com',
+  adminEmail: 'support@accooleronrent.com',
   // Single business contact number — used site-wide for both call & WhatsApp.
-  phone: '+918806241430',
-  whatsapp: '918806241430',
+  phone: '+919325444720',
+  whatsapp: '9325444720',
   address: 'Mezbaan Bakery, Near Durrani Complex, Saibaba Nagar, Kondhwa, Pune, Maharashtra 411048',
   workingHours: 'Mon - Sun: 8:00 AM - 10:00 PM',
   googleMaps: 'https://maps.app.goo.gl/3WzmMsVVvt83mQuv9?g_st=awb',
@@ -19,11 +19,11 @@ export const SITE_CONFIG = {
   areasServed: ['Pune', 'Mumbai', 'Bangalore', 'Delhi NCR', 'Hyderabad', 'Chennai'],
   cities: ['Pune'],
   socials: {
-    youtube: 'https://youtube.com/@rentbigbazar',
+    youtube: 'https://youtube.com/@accooleronrent',
     justdial: 'https://jsdl.in/RSL-UTD1785219025',
     googleMaps: 'https://maps.app.goo.gl/3WzmMsVVvt83mQuv9?g_st=awb',
     linkedin:
-      'https://www.linkedin.com/company/rentbigbazar',
+      'https://www.linkedin.com/company/accooleronrent',
   },
   developer: {
     name: 'Softflow Solutions',

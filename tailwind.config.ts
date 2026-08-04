@@ -7,19 +7,19 @@ import type { Config } from 'tailwindcss';
  * - HIGHLIGHT    tertiary color (decorative, gradients, service tags)
  *
  * The hex codes below are sampled from the brand logo at
- * `public/images/logo/logo.png`:
- *   BRAND     = logo "R" navy blue (#1B2A4E)
- *   ACCENT    = logo "B" / shopping-cart orange (#F47B27)
- *   HIGHLIGHT = lighter sky-blue accent derived from the logo (#3B82F6)
- * Also exposed: `ink` (charcoal #2C3340) — taken from the logo wordmark.
+ * `public/images/logo/logo.png` (AC Cooler on Rent):
+ *   BRAND     = deep navy (#001040) — dominant "AR" mark + wordmark
+ *   HIGHLIGHT = bright sky-blue (#0058B8) — gradient arc above the "A"
+ *   ACCENT    = charcoal (#404040) — secondary action / dark surface
+ * Also exposed: `ink` (charcoal #1A1F2A) — taken from the wordmark.
  *
  * Tints/shades are auto-derived via Tailwind's color opacity utilities.
  * Components consume them via `bg-brand`, `text-accent`, `border-highlight`.
  */
-const BRAND = '#1B2A4E';      // logo "R" navy blue
-const ACCENT = '#F47B27';     // logo "B" / cart orange
-const HIGHLIGHT = '#3B82F6';  // lighter accent blue
-const INK = '#2C3340';        // logo charcoal wordmark
+const BRAND = '#001040';      // logo "AR" / wordmark navy
+const ACCENT = '#404040';     // logo charcoal secondary
+const HIGHLIGHT = '#0058B8';  // logo gradient arc blue
+const INK = '#1A1F2A';        // logo wordmark charcoal
 
 const config: Config = {
   content: [
@@ -31,45 +31,45 @@ const config: Config = {
       colors: {
         brand: {
           DEFAULT: BRAND,
-          dark: '#0F1B36',
-          light: '#3B82F6',
-          50: '#F0F3FA',
-          100: '#DCE2F0',
+          dark: '#00082A',
+          light: '#0058B8',
+          50: '#E8ECF5',
+          100: '#C9D2E2',
           500: BRAND,
-          600: '#13213E',
-          700: '#0F1B36',
+          600: '#000D32',
+          700: '#00082A',
         },
         accent: {
           DEFAULT: ACCENT,
-          dark: '#D9621A',
-          50: '#FFF4EA',
-          100: '#FFE4D1',
-          600: '#D9621A',
+          dark: '#262626',
+          50: '#F5F5F5',
+          100: '#E5E5E5',
+          600: '#262626',
         },
         highlight: {
           DEFAULT: HIGHLIGHT,
-          dark: '#2563EB',
-          50: '#EFF6FF',
-          100: '#DBEAFE',
+          dark: '#003F86',
+          50: '#E6F1FB',
+          100: '#C2DCF3',
           500: HIGHLIGHT,
-          600: '#2563EB',
+          600: '#003F86',
         },
         // legacy aliases kept so existing component classes still resolve
-        primary: { DEFAULT: BRAND, dark: '#0F1B36', light: '#3B82F6', 50: '#F0F3FA', 100: '#DCE2F0', 500: BRAND, 600: '#13213E', 700: '#0F1B36', 900: '#0A142A' },
+        primary: { DEFAULT: BRAND, dark: '#00082A', light: '#0058B8', 50: '#E8ECF5', 100: '#C9D2E2', 500: BRAND, 600: '#000D32', 700: '#00082A', 900: '#00061F' },
         // Charcoal from the logo wordmark.
         ink: {
           DEFAULT: INK,
-          dark:   '#1A1F2A',
+          dark:   '#0F131C',
           light:  '#6B7280',
           50:     '#F9FAFB',
           100:    '#F3F4F6',
           500:    '#6B7280',
           700:    INK,
-          900:    '#1A1F2A',
+          900:    '#0F131C',
         },
-        secondary: { DEFAULT: HIGHLIGHT, dark: '#2563EB' },
-        sky: { 50: '#EFF6FF', 100: '#DBEAFE', 200: '#BFDBFE', 300: '#93C5FD', 400: '#60A5FA', 500: HIGHLIGHT, 600: '#2563EB', 700: '#1D4ED8', 800: '#1E40AF', 900: '#1E3A8A' },
-        cool: { 50: '#EFF6FF', 100: '#DBEAFE', 500: HIGHLIGHT, 600: '#2563EB', 700: '#1D4ED8', 900: '#1E3A8A' },
+        secondary: { DEFAULT: HIGHLIGHT, dark: '#003F86' },
+        sky: { 50: '#E6F1FB', 100: '#C2DCF3', 200: '#9BC4E8', 300: '#6BA8DC', 400: '#3892D0', 500: HIGHLIGHT, 600: '#003F86', 700: '#00306A', 800: '#002553', 900: '#001A3D' },
+        cool: { 50: '#E6F1FB', 100: '#C2DCF3', 500: HIGHLIGHT, 600: '#003F86', 700: '#00306A', 900: '#001A3D' },
       },
       fontFamily: {
         sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
@@ -80,8 +80,8 @@ const config: Config = {
         md: '0 4px 6px rgba(0,0,0,0.07)',
         lg: '0 10px 25px rgba(0,0,0,0.1)',
         xl: '0 20px 40px rgba(0,0,0,0.12)',
-        brand: '0 8px 20px rgba(27,42,78,0.3)',
-        accent: '0 8px 20px rgba(244,123,39,0.3)',
+        brand: '0 8px 20px rgba(0,16,64,0.3)',
+        accent: '0 8px 20px rgba(64,64,64,0.3)',
       },
       animation: {
         'fade-in': 'fadeIn 0.5s ease-out',
@@ -109,7 +109,7 @@ const config: Config = {
         'gradient-brand': `linear-gradient(135deg, ${HIGHLIGHT} 0%, ${BRAND} 100%)`,
         'gradient-accent': `linear-gradient(135deg, ${ACCENT} 0%, ${BRAND} 100%)`,
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'shimmer-gradient': 'linear-gradient(90deg, #f0f9ff 0%, #e0f2fe 50%, #f0f9ff 100%)',
+        'shimmer-gradient': 'linear-gradient(90deg, #e6f1fb 0%, #c2dcf3 50%, #e6f1fb 100%)',
       },
     },
   },

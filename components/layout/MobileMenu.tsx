@@ -103,7 +103,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
               {/* Call Button */}
               <a
                 href={generateCallLink(SITE_CONFIG.phone)}
-                className="flex items-center justify-center gap-2 bg-accent hover:bg-accent-dark text-brand rounded-xl py-3 font-bold text-sm transition-colors active:scale-95"
+                className="flex items-center justify-center gap-2 bg-brand hover:bg-brand-dark text-white rounded-xl py-3 font-bold text-sm transition-colors active:scale-95"
                 aria-label={`Call ${SITE_CONFIG.name}`}
               >
                 <Phone className="h-4 w-4" />

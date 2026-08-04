@@ -95,7 +95,7 @@ const KW_CONTACT = [
 
 const KW_ABOUT = [
   'about AC on rent near me',
-  'Rent BigBazar company',
+  'AC Cooler on Rent company',
   'Pune AC rental service',
   'trusted AC rental brand',
 ];

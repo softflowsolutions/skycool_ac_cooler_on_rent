@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     'rent AC Delhi',
     'rent AC Mumbai',
     'rent AC Bangalore',
-    'Rent BigBazar',
+    'AC Cooler on Rent',
   ],
   authors: [{ name: SITE_CONFIG.name }],
   creator: SITE_CONFIG.name,
@@ -106,7 +106,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0EA5E9',
+  themeColor: '#001040',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -122,7 +122,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${poppins.variable}`}>
       <head>
-        <meta name="theme-color" content="#1B2A4E" />
+        <meta name="theme-color" content="#001040" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="apple-mobile-web-app-title" content={SITE_CONFIG.shortName} />

@@ -54,7 +54,7 @@ export function ServiceBookingForm({ service }: ServiceBookingFormProps) {
     await new Promise((r) => setTimeout(r, 1000));
     setLoading(false);
 
-    const message = `Hi Rent BigBazar! 🛠️
+    const message = `Hi AC Cooler on Rent! 🛠️
 
 SERVICE BOOKING
 
@@ -70,7 +70,7 @@ SERVICE BOOKING
 Please confirm appointment.
 
 ---
-Sent from: Rent BigBazar website`;
+Sent from: AC Cooler on Rent website`;
 
     window.open(generateWhatsAppLink(message, SITE_CONFIG.whatsapp), '_blank');
     success('Booking request sent!', 'Our team will contact you soon to confirm your appointment.');

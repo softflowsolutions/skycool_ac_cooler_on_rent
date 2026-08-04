@@ -34,7 +34,7 @@ export default function RentPage() {
             <p className="text-gray-600 text-sm sm:text-base lg:text-lg">
               Rent ACs, Fridges, Washing Machines, Geysers &amp; more home appliances on
               affordable monthly plans. Zero deposit, free delivery &amp; installation.
-              <strong> Rent BigBazar</strong> — starting at ₹599/month.
+              <strong> AC Cooler on Rent</strong> — starting at ₹599/month.
             </p>
           </div>
         </div>
