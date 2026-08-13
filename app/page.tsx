@@ -10,6 +10,7 @@ import { Stats } from '@/components/sections/Stats';
 import { FAQ } from '@/components/sections/FAQ';
 import { CTASection } from '@/components/sections/CTASection';
 import { BannerCarousel } from '@/components/sections/BannerCarousel';
+import { PartnerWithUs } from '@/components/sections/PartnerWithUs';
 import { getFeaturedProducts, getFeaturedServices } from '@/lib/featured';
 
 export default function HomePage() {
@@ -27,6 +28,7 @@ export default function HomePage() {
       <HowItWorks />
       <Stats />
       <Testimonials />
+      <PartnerWithUs />
       <WhyChooseUs />
       <CTASection />
       <FAQ />

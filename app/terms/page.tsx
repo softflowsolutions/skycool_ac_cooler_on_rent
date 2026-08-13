@@ -68,7 +68,7 @@ ${SITE_CONFIG.name} is responsible for:
   },
   {
     title: '9. Service Warranty',
-    content: `• Repair services: 90-day warranty
+    content: `• Repair services: 30-day warranty
 • Installation: 1-year warranty on workmanship
 • Gas refill: 30-day cooling warranty
 • Warranty does not cover damage from misuse or external factors`,

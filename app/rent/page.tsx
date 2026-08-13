@@ -33,7 +33,7 @@ export default function RentPage() {
             </h1>
             <p className="text-gray-600 text-sm sm:text-base lg:text-lg">
               Rent ACs, Fridges, Washing Machines, Geysers &amp; more home appliances on
-              affordable monthly plans. Zero deposit, free delivery &amp; installation.
+              affordable monthly plans. Zero deposit, charges applicable on delivery and installation.
               <strong> AC Cooler on Rent</strong> — starting at ₹599/month.
             </p>
           </div>

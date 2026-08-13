@@ -42,6 +42,10 @@ export function ProductInfo({ product }: ProductInfoProps) {
         </div>
       </div>
 
+      <p className="text-xs sm:text-sm font-semibold text-amber-700 bg-amber-50 border border-amber-200 rounded-md px-3 py-2 mb-4">
+        ⚠ Installation and transportation charges applicable.
+      </p>
+
       <div>
         <h3 className="text-xs uppercase tracking-wider font-semibold text-gray-500 mb-2">
           Key Features

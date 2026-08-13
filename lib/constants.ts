@@ -3,7 +3,7 @@ export const SITE_CONFIG = {
   shortName: 'AC Cooler on Rent',
   tagline: 'AC Cooler on Rent — Cool Comfort, On Demand',
   description:
-    'Rent ACs and air coolers across India with AC Cooler on Rent. Window, split, inverter, tower, cassette and ductable ACs plus desert and personal air coolers on affordable monthly plans. Zero deposit, free delivery and installation.',
+    'Rent ACs and air coolers across India with AC Cooler on Rent. Window, split, inverter, tower, cassette and ductable ACs plus desert and personal air coolers on affordable monthly plans. Zero deposit, charges applicable on delivery and installation.',
   url: 'https://accooleronrent.com',
   email: 'support@accooleronrent.com',
   adminEmail: 'support@accooleronrent.com',

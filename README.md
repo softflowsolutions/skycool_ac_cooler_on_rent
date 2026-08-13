@@ -203,6 +203,19 @@ Replace images in `public/images/products/` (or `public/images/newproductimages/
 
 `lib/data.ts` → `SERVICES` array. Each service has `images: ['…']` — change the first entry to update the cover image, add a second entry for the gallery. The AC service tile on `/service` also pulls from this.
 
+### Gallery page (`/gallery`)
+
+The public gallery (`app/gallery/page.tsx`) is the place to showcase real warehouse, product, delivery and on-site photos.
+
+- **Drop image files into:** `public/images/gallery/` (any name you like — `.jpg`, `.jpeg`, `.png`, `.webp`).
+- **Register the file in:** `lib/gallery.ts` → `GALLERY_IMAGES` array. Each entry needs `src`, `alt` (for SEO + screen readers), `category` (one of `Warehouse`, `Products`, `Delivery`, `Service`, `Office`) and an optional `caption`.
+- **Add a new category:** add the label to `GalleryCategory` in `lib/gallery.ts` and to `GALLERY_CATEGORIES` array — it shows up as a filter chip automatically.
+- **Reorder:** the array order is the page order (top → bottom). Move entries up/down to reorder.
+- **Remove:** delete the file from `public/images/gallery/` AND remove the matching entry from `GALLERY_IMAGES`.
+- **Recommended size:** 1200×1200 (square), ≤ 400 KB each. Large files slow the grid — Next/Image will optimize them but the source still has to load.
+
+Workflow: drop file → edit `lib/gallery.ts` → save → `/gallery` picks it up. No code changes needed.
+
 ---
 
 ## 📐 Image dimension & size spec (drop-in replacements)

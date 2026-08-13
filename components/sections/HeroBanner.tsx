@@ -24,7 +24,7 @@ export function HeroBanner() {
             </h1>
 
             <p className="text-base sm:text-lg text-gray-600 mb-6 lg:mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-              Rent AC & Fridge starting at ₹599/month. Free delivery & installation. No hidden charges.
+              Rent AC & Fridge starting at ₹599/month. Charges applicable on delivery and installation. No hidden charges.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start mb-6">

@@ -1,0 +1,3 @@
+Placeholder — drop real warehouse/product/delivery/office images here.
+See lib/gallery.ts (GALLERY_IMAGES array) for the file names expected by
+the /gallery page, and README.md → "Gallery" section for full instructions.

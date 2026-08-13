@@ -19,7 +19,7 @@ const steps = [
   {
     icon: Truck,
     title: 'Get Delivered',
-    description: 'Free delivery & installation',
+    description: 'Charges applicable on delivery and installation',
   },
 ];
 
