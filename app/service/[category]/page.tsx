@@ -45,8 +45,9 @@ export default function ServiceCategoryPage({ params }: PageProps) {
 
   if (services.length === 0) notFound();
 
-  const minPrice = Math.min(...services.map((s) => s.startingPrice));
-  const heroService = services[0];
+  const activeServices = services.filter((s) => !s.comingSoon && s.startingPrice > 0);
+  const minPrice = activeServices.length > 0 ? Math.min(...activeServices.map((s) => s.startingPrice)) : 0;
+  const heroService = activeServices[0] || services[0];
 
   return (
     <>
@@ -58,8 +59,18 @@ export default function ServiceCategoryPage({ params }: PageProps) {
               {capitalize(params.category)} Services Near You
             </h1>
             <p className="text-gray-600 text-sm sm:text-base lg:text-lg">
-              {services.length} services • Starting from{' '}
-              <span className="font-bold text-sky-600">{formatPrice(minPrice)}</span>
+              {services.length} services
+              {minPrice > 0 ? (
+                <>
+                  {' • Starting from '}
+                  <span className="font-bold text-sky-600">{formatPrice(minPrice)}</span>
+                </>
+              ) : (
+                <>
+                  {' • '}
+                  <span className="font-bold text-amber-600">Coming Soon</span>
+                </>
+              )}
             </p>
             {heroService && (
               <p className="text-xs text-gray-500 mt-2">

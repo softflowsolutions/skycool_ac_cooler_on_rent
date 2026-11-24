@@ -103,7 +103,7 @@ export default function VendorRegistrationPage() {
                 </a>
                 <a
                   href={generateWhatsAppLink(
-                    'Hi AC Cooler on Rent vendor team, I am interested in becoming a partner vendor.',
+                    `Hi ${SITE_CONFIG.name} Vendor Team! I am interested in becoming a partner vendor. (${SITE_CONFIG.url})`,
                     SITE_CONFIG.whatsapp
                   )}
                   target="_blank"

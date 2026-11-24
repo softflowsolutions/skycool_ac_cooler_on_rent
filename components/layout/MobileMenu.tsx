@@ -112,7 +112,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
               {/* WhatsApp Button */}
               <a
                 href={generateWhatsAppLink(
-                  `Hi ${SITE_CONFIG.name}! I'd like to know more about your rental and service offerings.`,
+                  `Hi ${SITE_CONFIG.name}! I'd like to know more about your rental and service offerings. (${SITE_CONFIG.url})`,
                   SITE_CONFIG.whatsapp
                 )}
                 target="_blank"

@@ -338,7 +338,21 @@ Submit to Google Search Console and Bing Webmaster Tools once for ongoing discov
 
 ## 💰 How to change pricing & product copy
 
-`lib/data.ts` is the catalog. Global pricing is at the top:
+`lib/data.ts` is the catalog. Pricing has two layers:
+
+1. **`FIXED_PRICES` (client price sheet — source of truth for listed sub-types).**
+   Absolute totals keyed by `${sub}|${capacityV}`, consulted first in
+   `buildProducts()`. Populated from the client sheet: Split / Inverter /
+   Non-Inverter AC, Window AC, Portable AC (daily + 15-day + 4-month-derived
+   monthly), Tower AC (flat per-month rate, no discount curve), Single / Double /
+   Triple Door Fridge and Front / Top Load Washers (all capacities share one row
+   each, plus ₹2,000 refundable deposit). Derivations: `monthly` = explicit
+   `monthlyOverride`, else `round(m3 / 3)`; `quarterly/halfYearly/yearly` = the
+   sheet's m3/m6/m12 verbatim.
+2. **`PRICE_TIERS` (formula fallback for everything else).** Unlisted sub-types
+   (cassette/ductable AC, coolers, other fridges, semi-auto washers, geysers,
+   purifiers, microwaves, heaters, induction, inverters, combo) still compute
+   `monthly = base + perCapacity × capacity` with the 8/12/20% discount curve.
 
 ```ts
 const PRICE_TIERS: Record<category, { base, perCapacity, step }> = {
@@ -352,7 +366,7 @@ const PRICE_TIERS: Record<category, { base, perCapacity, step }> = {
 }
 ```
 
-Discount tiers (1 / 3 / 6 / 12 month plans):
+Discount tiers (1 / 3 / 6 / 12 month plans) apply to formula-priced products only:
 
 ```ts
 export const DURATIONS = [

@@ -31,7 +31,7 @@ export function CTASection() {
           </a>
           <a
             href={generateWhatsAppLink(
-              `Hi AC Cooler on Rent! I'd like to know more about your AC rental plans.`,
+              `Hi ${SITE_CONFIG.name}! I'd like to know more about your AC and Cooler rental plans. (${SITE_CONFIG.url})`,
               SITE_CONFIG.whatsapp
             )}
             target="_blank"

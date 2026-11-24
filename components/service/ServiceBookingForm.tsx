@@ -54,14 +54,14 @@ export function ServiceBookingForm({ service }: ServiceBookingFormProps) {
     await new Promise((r) => setTimeout(r, 1000));
     setLoading(false);
 
-    const message = `Hi AC Cooler on Rent! 🛠️
+    const message = `Hi ${SITE_CONFIG.name}! 🛠️
 
 SERVICE BOOKING
 
 🔧 Service: ${service.name}
 👤 Name: ${form.name}
 📞 Phone: ${form.phone}
-📧 Email: ${form.email}
+📧 Email: ${form.email || 'N/A'}
 📍 Address: ${form.address}, ${form.city}
 📅 Date: ${form.date}
 ⏰ Time: ${TIME_SLOTS.find(t => t.value === form.timeSlot)?.label}
@@ -70,7 +70,7 @@ SERVICE BOOKING
 Please confirm appointment.
 
 ---
-Sent from: AC Cooler on Rent website`;
+Sent from: ${SITE_CONFIG.name} (${SITE_CONFIG.url})`;
 
     window.open(generateWhatsAppLink(message, SITE_CONFIG.whatsapp), '_blank');
     success('Booking request sent!', 'Our team will contact you soon to confirm your appointment.');

@@ -107,13 +107,27 @@ export default function ProductDetailPage({ params }: PageProps) {
       </section>
 
       <section id="enquiry" className="container-app py-8 lg:py-12">
-        <EnquiryForm
-          defaultCategory="rent"
-          defaultSubCategory={product.subCategory}
-          defaultProduct={product.name}
-          defaultParentCategory={product.category}
-          hideCategory
-        />
+        {product.comingSoon ? (
+          <div className="bg-white rounded-3xl p-8 sm:p-12 text-center border border-gray-200 shadow-sm max-w-2xl mx-auto">
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-800 border border-amber-200 mb-4">
+              Coming Soon
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-display font-bold text-gray-900 mb-2">
+              Enquiries Currently Closed
+            </h2>
+            <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
+              Online bookings and enquiries for {product.name} are currently paused as we update our catalog. Please check back soon or browse our active rental packages.
+            </p>
+          </div>
+        ) : (
+          <EnquiryForm
+            defaultCategory="rent"
+            defaultSubCategory={product.subCategory}
+            defaultProduct={product.name}
+            defaultParentCategory={product.category}
+            hideCategory
+          />
+        )}
       </section>
 
       <RelatedProducts products={related} />

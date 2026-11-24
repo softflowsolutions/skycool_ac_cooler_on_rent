@@ -102,7 +102,7 @@ export default function TechnicianRegistrationPage() {
                 </a>
                 <a
                   href={generateWhatsAppLink(
-                    'Hi AC Cooler on Rent HR team, I am interested in the technician registration.',
+                    `Hi ${SITE_CONFIG.name} HR team! I am interested in technician registration. (${SITE_CONFIG.url})`,
                     SITE_CONFIG.whatsapp
                   )}
                   target="_blank"

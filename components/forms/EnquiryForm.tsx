@@ -50,7 +50,7 @@ export function EnquiryForm({
     product: defaultProduct,
     parentCategory: defaultParentCategory,
     quantity: 1,
-    duration: '3',
+    duration: '4-months',
     message: '',
     city: CITIES[0],
   });
@@ -149,7 +149,7 @@ export function EnquiryForm({
         product: defaultProduct,
         parentCategory: defaultParentCategory,
         quantity: 1,
-        duration: '3',
+        duration: '4-months',
         message: '',
         city: CITIES[0],
       });
@@ -383,7 +383,7 @@ export function EnquiryForm({
                 <label className="text-xs uppercase tracking-wider font-semibold text-gray-600 mb-1.5 block">
                   Duration
                 </label>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
                   {DURATIONS.map((d) => (
                     <button
                       key={d.value}

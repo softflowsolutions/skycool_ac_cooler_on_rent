@@ -49,7 +49,8 @@ export default function SubCategoryPage({ params }: PageProps) {
     notFound();
   }
 
-  const minPrice = Math.min(...products.map((p) => p.pricing.monthly));
+  const activeProducts = products.filter((p) => !p.comingSoon && p.pricing.monthly > 0);
+  const minPrice = activeProducts.length > 0 ? Math.min(...activeProducts.map((p) => p.pricing.monthly)) : 0;
   const subName = titleCase(params.subcategory);
   const displayCategory = titleCase(canonicalCategory);
 
@@ -69,8 +70,18 @@ export default function SubCategoryPage({ params }: PageProps) {
               {subName} for Rent
             </h1>
             <p className="text-gray-600 text-sm sm:text-base lg:text-lg">
-              {products.length} products • Starting from{' '}
-              <span className="font-bold text-sky-600">{formatPrice(minPrice)}/month</span>
+              {products.length} products
+              {minPrice > 0 ? (
+                <>
+                  {' • Starting from '}
+                  <span className="font-bold text-sky-600">{formatPrice(minPrice)}/month</span>
+                </>
+              ) : (
+                <>
+                  {' • '}
+                  <span className="font-bold text-amber-600">Coming Soon</span>
+                </>
+              )}
             </p>
           </div>
         </div>

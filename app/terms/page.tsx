@@ -38,7 +38,7 @@ Late payment may attract a penalty of ₹100 per day after the due date.`,
   },
   {
     title: '5. Security Deposit',
-    content: 'Most products are available with ZERO security deposit. For select premium products, a refundable security deposit may be required, which will be refunded within 7 business days after the return of the appliance in good condition.',
+    content: 'Most products are available with ZERO security deposit. Refrigerators and washing machines carry a refundable security deposit of ₹2,000, and for other select premium products a refundable security deposit may be required, which will be refunded within 7 business days after the return of the appliance in good condition.',
   },
   {
     title: '6. Delivery & Installation',

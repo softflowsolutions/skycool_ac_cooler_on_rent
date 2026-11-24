@@ -42,14 +42,14 @@ export const POPULAR_SERVICE_LIMIT = 6;
  * PRODUCTS (e.g. legacy IDs) is skipped by getFeaturedProducts().
  */
 export const POPULAR_PRODUCT_IDS: string[] = [
-  'ac-003',
-  'ac-004',
-  'fr-002',
-  'fr-003',
-  'ac-005',
-  'fr-004',
-  'ac-002',
-  'fr-005',
+  'p-0009', // Voltas 1.5 Ton Window AC
+  'p-0021', // Voltas 1.5 Ton Split AC
+  'p-0033', // Voltas 1.5 Ton Inverter AC
+  'p-0045', // Voltas 2.5 Ton Tower AC
+  'p-0057', // Voltas 1.5 Ton Portable AC
+  'p-0061', // Voltas 2 Ton Cassette AC
+  'p-0081', // Voltas 65L Desert Cooler
+  'p-0097', // Voltas 100L Commercial Cooler
 ];
 
 /**
@@ -58,10 +58,9 @@ export const POPULAR_PRODUCT_IDS: string[] = [
 export const POPULAR_SERVICE_IDS: string[] = [
   'svc-001',
   'svc-002',
-  'svc-004',
-  'svc-006',
   'svc-003',
-  'svc-008',
+  'svc-004',
+  'svc-005',
 ];
 
 /**
@@ -81,17 +80,31 @@ export function getFeaturedProducts(
   const picked: Product[] = [];
   const pickedIds = new Set<string>();
 
-  // Phase 1: honor the explicit order from POPULAR_PRODUCT_IDS.
+  // Phase 1: honor the explicit order from POPULAR_PRODUCT_IDS (only active items)
   for (const id of POPULAR_PRODUCT_IDS) {
     if (picked.length >= limit) break;
     const product = byId.get(id);
-    if (product && !pickedIds.has(product.id)) {
+    if (product && !pickedIds.has(product.id) && !product.comingSoon) {
       picked.push(product);
       pickedIds.add(product.id);
     }
   }
 
-  // Phase 2: fill the rest with top-rated items we haven't shown yet.
+  // Phase 2: fill remaining slots with top-rated active items
+  if (picked.length < limit) {
+    const activeProducts = PRODUCTS.filter((p) => !p.comingSoon).sort(
+      (a, b) => b.rating * b.reviewCount - a.rating * a.reviewCount
+    );
+    for (const product of activeProducts) {
+      if (picked.length >= limit) break;
+      if (!pickedIds.has(product.id)) {
+        picked.push(product);
+        pickedIds.add(product.id);
+      }
+    }
+  }
+
+  // Fallback: if still under limit, backfill from remaining products
   if (picked.length < limit) {
     const sorted = [...PRODUCTS].sort(
       (a, b) => b.rating * b.reviewCount - a.rating * a.reviewCount
@@ -122,17 +135,17 @@ export function getFeaturedServices(
   for (const id of POPULAR_SERVICE_IDS) {
     if (picked.length >= limit) break;
     const service = byId.get(id);
-    if (service && !pickedIds.has(service.id)) {
+    if (service && !pickedIds.has(service.id) && !service.comingSoon) {
       picked.push(service);
       pickedIds.add(service.id);
     }
   }
 
   if (picked.length < limit) {
-    const sorted = [...SERVICES].sort(
+    const activeServices = SERVICES.filter((s) => !s.comingSoon).sort(
       (a, b) => b.rating * b.reviewCount - a.rating * a.reviewCount
     );
-    for (const service of sorted) {
+    for (const service of activeServices) {
       if (picked.length >= limit) break;
       if (!pickedIds.has(service.id)) {
         picked.push(service);

@@ -1,3 +1,41 @@
+export interface PricingPlan {
+  label: string;
+  price: number;
+  durationMonths?: number;
+  durationDays?: number;
+  perMonthEquivalent?: number;
+  save?: number;
+  note?: string;
+  isPopular?: boolean;
+}
+
+export interface ProductPricing {
+  monthly: number;
+  quarterly: number;
+  halfYearly: number;
+  yearly: number;
+  /** 1-day rate — only set for short-term rentals (portable / tower AC / cooler). */
+  daily?: number;
+  /** 15-day rate — only set for short-term rentals (portable AC). */
+  fifteenDay?: number;
+  /** 4-month package price. */
+  fourMonth?: number;
+  /** 6-month package price. */
+  sixMonth?: number;
+  /** 12-month package price. */
+  twelveMonth?: number;
+  /** 2-month package price. */
+  twoMonth?: number;
+  /** 3-month package price. */
+  threeMonth?: number;
+  /** Custom text for 1 day price e.g. "per Ton per day 5000/-" */
+  oneDayPriceText?: string;
+  /** Structured package plans according to price sheet. */
+  plans?: PricingPlan[];
+  /** Optional custom unit label e.g. "package" or "/month" */
+  unitLabel?: string;
+}
+
 export interface Product {
   id: string;
   slug: string;
@@ -9,16 +47,19 @@ export interface Product {
   description: string;
   longDescription: string;
   specifications: Record<string, string>;
-  pricing: {
-    monthly: number;
-    quarterly: number;
-    halfYearly: number;
-    yearly: number;
-  };
+  pricing: ProductPricing;
   deposit: number;
   rating: number;
   reviewCount: number;
   inStock: boolean;
+  /** When true, product is marked "Coming Soon", price is hidden, and enquiries are disabled. */
+  comingSoon?: boolean;
+  /** Notes like "All brand same price" or "Installation included" */
+  pricingNote?: string;
+  /** Shipping/transportation note from price sheet */
+  shippingNote?: string;
+  /** Installation note */
+  installationNote?: string;
   tags: string[];
   features: string[];
   energyRating: string;
@@ -84,6 +125,7 @@ export interface Service {
   warranty: string;
   rating: number;
   reviewCount: number;
+  comingSoon?: boolean;
 }
 
 export interface Testimonial {

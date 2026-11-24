@@ -42,10 +42,11 @@ export const NAV_LINKS = [
 export const CITIES = ['Pune'];
 
 export const DURATIONS = [
-  { value: 1, label: '1 Month', savings: 0 },
-  { value: 3, label: '3 Months', savings: 8 },
-  { value: 6, label: '6 Months', savings: 12 },
-  { value: 12, label: '12 Months', savings: 20 },
+  { value: '1-day', label: '1 Day', savings: 0 },
+  { value: '1-month', label: '1 Month', savings: 0 },
+  { value: '4-months', label: '4 Months Package', savings: 10 },
+  { value: '6-months', label: '6 Months Package', savings: 15 },
+  { value: '12-months', label: '12 Months Package', savings: 25 },
 ];
 
 export const TIME_SLOTS = [

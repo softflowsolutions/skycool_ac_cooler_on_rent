@@ -36,21 +36,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 const subCategoryMap: Record<string, Array<{ name: string; slug: string; description: string; image: string }>> = {
   /* ===== 10 main PDF categories ===== */
   'air-conditioners': [
-    { name: 'Window AC', slug: 'window-ac', description: 'Affordable window ACs', image: '/images/products/windo1.5.png' },
-    { name: 'Split AC', slug: 'split-ac', description: 'Premium split ACs', image: '/images/products/split1.5.png' },
-    { name: 'Inverter AC', slug: 'inverter-ac', description: 'Energy-efficient inverter', image: '/images/products/split1.5.png' },
-    { name: 'Non-Inverter AC', slug: 'non-inverter-ac', description: 'Fixed-speed ACs', image: '/images/products/split1.png' },
-    { name: 'Tower AC', slug: 'tower-ac', description: 'Floor-standing tower', image: '/images/products/tower%202%20ton.png' },
-    { name: 'Portable AC', slug: 'portable-ac', description: 'No installation needed', image: '/images/products/Portable%20AC%201%20tone.png' },
-    { name: 'Cassette AC', slug: 'cassette-ac', description: 'Ceiling cassette', image: '/images/products/tower%202%20ton.png' },
-    { name: 'Ductable AC', slug: 'ductable-ac', description: 'Commercial ducted', image: '/images/products/tower%202%20ton.png' },
+    { name: 'Window AC', slug: 'window-ac', description: 'Affordable window ACs', image: '/images/product_images_v2/AC/window%20ac%201.5%20ton.png' },
+    { name: 'Split AC', slug: 'split-ac', description: 'Premium split ACs', image: '/images/product_images_v2/AC/split%20ac%201.5%20ton.png' },
+    { name: 'Split Inverter AC', slug: 'inverter-ac', description: 'Energy-efficient inverter', image: '/images/product_images_v2/AC/split%20inverter%20ac%201.5%20ton.png' },
+    { name: 'Tower AC', slug: 'tower-ac', description: 'Floor-standing tower', image: '/images/product_images_v2/AC/tower%20ac%202.5%20ton.png' },
+    { name: 'Portable AC', slug: 'portable-ac', description: 'No installation needed', image: '/images/product_images_v2/AC/portable%20ac%201.5%20ton.png' },
+    { name: 'Cassette AC', slug: 'cassette-ac', description: 'Ceiling cassette', image: '/images/product_images_v2/AC/cassette%20ac%202%20ton.png' },
   ],
   'air-coolers': [
     { name: 'Personal Cooler', slug: 'personal-cooler', description: 'Compact & portable', image: '/images/newproductimages/ac-cooler-appliance.jpeg' },
-    { name: 'Desert Cooler', slug: 'desert-cooler', description: 'High air delivery', image: '/images/newproductimages/ac-cooler-appliance.jpeg' },
+    { name: 'Desert Cooler', slug: 'desert-cooler', description: 'High air delivery', image: '/images/product_images_v2/cooler/desert%20cooler%2065%20L.png' },
     { name: 'Tower Cooler', slug: 'tower-cooler', description: 'Slim vertical', image: '/images/newproductimages/ac-cooler-appliance.jpeg' },
     { name: 'Window Cooler', slug: 'window-cooler', description: 'Window-mounted', image: '/images/newproductimages/ac-cooler-appliance.jpeg' },
-    { name: 'Commercial Cooler', slug: 'commercial-cooler', description: 'Heavy-duty', image: '/images/newproductimages/ac-cooler-appliance.jpeg' },
+    { name: 'Commercial Cooler', slug: 'commercial-cooler', description: 'Heavy-duty', image: '/images/product_images_v2/cooler/commercial%20jumbo%20cooler%20100%20L.png' },
     { name: 'Smart Cooler', slug: 'smart-air-cooler', description: 'IoT enabled', image: '/images/newproductimages/ac-cooler-appliance.jpeg' },
   ],
   'washing-machines': [
@@ -121,10 +119,10 @@ const subCategoryMap: Record<string, Array<{ name: string; slug: string; descrip
   combo: [],
   /* ===== Legacy URLs (backwards-compat) ===== */
   ac: [
-    { name: 'Window AC', slug: 'window-ac', description: 'Affordable window ACs', image: '/images/products/windo1.5.png' },
-    { name: 'Split AC', slug: 'split-ac', description: 'Premium split ACs', image: '/images/products/split1.5.png' },
-    { name: 'Inverter AC', slug: 'inverter-ac', description: 'Energy-efficient inverter', image: '/images/products/split1.5.png' },
-    { name: 'Portable AC', slug: 'portable-ac', description: 'No installation needed', image: '/images/products/Portable%20AC%201%20tone.png' },
+    { name: 'Window AC', slug: 'window-ac', description: 'Affordable window ACs', image: '/images/product_images_v2/AC/window%20ac%201.5%20ton.png' },
+    { name: 'Split AC', slug: 'split-ac', description: 'Premium split ACs', image: '/images/product_images_v2/AC/split%20ac%201.5%20ton.png' },
+    { name: 'Inverter AC', slug: 'inverter-ac', description: 'Energy-efficient inverter', image: '/images/product_images_v2/AC/split%20inverter%20ac%201.5%20ton.png' },
+    { name: 'Portable AC', slug: 'portable-ac', description: 'No installation needed', image: '/images/product_images_v2/AC/portable%20ac%201.5%20ton.png' },
   ],
   fridge: [
     { name: 'Single Door', slug: 'single-door-fridge', description: 'Compact single door', image: '/images/products/singledoor.png' },
@@ -149,8 +147,8 @@ export default function CategoryPage({ params }: PageProps) {
   }
 
   const subCategories = subCategoryMap[category] || [];
-  const minPrice = products.length > 0 ? Math.min(...products.map((p) => p.pricing.monthly)) : 0;
-  const maxPrice = products.length > 0 ? Math.max(...products.map((p) => p.pricing.monthly)) : 0;
+  const activeProducts = products.filter((p) => !p.comingSoon && p.pricing.monthly > 0);
+  const minPrice = activeProducts.length > 0 ? Math.min(...activeProducts.map((p) => p.pricing.monthly)) : 0;
   const friendlyName = titleCase(canonicalCategory);
 
   return (
@@ -163,8 +161,18 @@ export default function CategoryPage({ params }: PageProps) {
               Rent {friendlyName}
             </h1>
             <p className="text-gray-600 text-sm sm:text-base lg:text-lg mb-4">
-              {products.length} products available • Starting from{' '}
-              <span className="font-bold text-sky-600">{formatPrice(minPrice)}/month</span>
+              {products.length} products available
+              {minPrice > 0 ? (
+                <>
+                  {' • Starting from '}
+                  <span className="font-bold text-sky-600">{formatPrice(minPrice)}/month</span>
+                </>
+              ) : (
+                <>
+                  {' • '}
+                  <span className="font-bold text-amber-600">Coming Soon</span>
+                </>
+              )}
             </p>
           </div>
         </div>

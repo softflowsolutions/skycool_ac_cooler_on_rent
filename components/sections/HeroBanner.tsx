@@ -58,7 +58,7 @@ export function HeroBanner() {
             <div className="flex gap-2 justify-center lg:hidden mt-6">
               <a
                 href={generateWhatsAppLink(
-                  `Hi AC Cooler on Rent! I'd like to know more about your AC rental services.`,
+                  `Hi ${SITE_CONFIG.name}! I'd like to know more about your AC and Cooler rental services. (${SITE_CONFIG.url})`,
                   SITE_CONFIG.whatsapp
                 )}
                 target="_blank"

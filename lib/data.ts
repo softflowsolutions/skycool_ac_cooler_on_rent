@@ -1,4 +1,4 @@
-import type { Product, Service, Testimonial, FAQ, Category } from '@/types';
+import type { Product, Service, Testimonial, FAQ, Category, ProductPricing, PricingPlan } from '@/types';
 
 /**
  * Top-level rent category slugs. These are the keys that appear in
@@ -34,7 +34,7 @@ export const CATEGORIES: Category[] = [
     parent: 'rent',
     icon: 'Snowflake',
     description: 'Window, Split, Inverter, Tower, Cassette & Ductable ACs',
-    image: '/images/products/split1.5.png',
+    image: '/images/product_images_v2/AC/1.5%20ton%20split.png',
   },
   {
     id: 'rent-air-coolers',
@@ -43,7 +43,7 @@ export const CATEGORIES: Category[] = [
     parent: 'rent',
     icon: 'Wind',
     description: 'Personal, Desert, Tower, Window & Commercial Coolers',
-    image: '/images/newproductimages/ac-cooler-appliance.jpeg',
+    image: '/images/product_images_v2/cooler/65L.png',
   },
   {
     id: 'rent-washing-machines',
@@ -254,6 +254,566 @@ const halfYearlyFromMonthly = (m: number) => Math.round(m * 6 * 0.88);
 const yearlyFromMonthly = (m: number) => Math.round(m * 12 * 0.8);
 
 /* ===========================================================================
+ *   PRODUCT IMAGES V2 — Verified client assets from public/images/product_images_v2
+ *   =========================================================================
+ *   Kept strictly for these active AC & Cooler products only.
+ */
+const IMG_V2 = {
+  /* Window AC */
+  acWindow1: '/images/product_images_v2/AC/1%20ton%20wind.png',
+  acWindow1_5: '/images/product_images_v2/AC/1.5%20Ton%20windo.png',
+  acWindow2: '/images/product_images_v2/AC/2%20Ton%20windw.png',
+
+  /* Split AC / Inverter AC */
+  acSplit1: '/images/product_images_v2/AC/1%20Ton.png',
+  acSplit1_5: '/images/product_images_v2/AC/1.5%20ton%20split.png',
+  acSplit2: '/images/product_images_v2/AC/2%20ton%20spt.png',
+
+  /* Tower AC */
+  acTower2: '/images/product_images_v2/AC/Midea%20Tower%20AC%20Ton%202.png',
+  acTower2_5: '/images/product_images_v2/AC/Tower%20AC%20Ton%202.5.png',
+  acTower3: '/images/product_images_v2/AC/Tower%20AC%20Ton%203.png',
+  acTower4: '/images/product_images_v2/AC/Tower%20AC%20Ton%204.png',
+
+  /* Portable AC */
+  acPortable1: '/images/product_images_v2/AC/Blue%20Star%20Portable%20AC%201Ton.png',
+  acPortable1_5: '/images/product_images_v2/AC/croma%20Portable%20AC%20Ton%201.5.png',
+
+  /* Cassette AC */
+  acCassette2: '/images/product_images_v2/AC/cassete%20ac%202.png',
+  acCassette3: '/images/product_images_v2/AC/cassete%20ac%203.png',
+  acCassette4: '/images/product_images_v2/AC/cassete%20ac%204.png',
+
+  /* Coolers */
+  cooler20L: '/images/product_images_v2/cooler/15L.png',
+  cooler20L_alt: '/images/product_images_v2/cooler/12%20litter.png',
+  cooler25L: '/images/product_images_v2/cooler/25L.png',
+  cooler30L: '/images/product_images_v2/cooler/30L.png',
+  cooler40L: '/images/product_images_v2/cooler/40L.png',
+  cooler65L: '/images/product_images_v2/cooler/65L.png',
+  cooler65L_alt: '/images/product_images_v2/cooler/55L.png',
+  cooler80L: '/images/product_images_v2/cooler/80L.png',
+  coolerJumbo: '/images/product_images_v2/cooler/150%20litter.png',
+} as const;
+
+interface ActiveProductConfig {
+  images: string[];
+  pricing: ProductPricing;
+  pricingNote?: string;
+  shippingNote?: string;
+  installationNote?: string;
+}
+
+/**
+ * ACTIVE PRODUCTS & PRICING
+ * Mapped verbatim from @price_sheet.xlsx in public/images/product_images_v2.
+ * Keyed by `${subCategory}|${capacityValue}`.
+ * Only items in this table have active pricing and enquiry generation.
+ * All other items in the app are marked "Coming Soon" with disabled buttons.
+ */
+const ACTIVE_PRODUCTS: Record<string, ActiveProductConfig> = {
+  /* ===== Window AC (Row 4-6: All brands same price) ===== */
+  'window-ac|1': {
+    images: [IMG_V2.acWindow1],
+    pricing: {
+      monthly: 3125,
+      quarterly: 12500,
+      fourMonth: 12500,
+      halfYearly: 13500,
+      yearly: 17400,
+      plans: [
+        { label: '4 Months Package', price: 12500, durationMonths: 4, perMonthEquivalent: 3125, isPopular: true },
+        { label: '6 Months Package', price: 13500, durationMonths: 6, perMonthEquivalent: 2250 },
+        { label: '12 Months Package', price: 17400, durationMonths: 12, perMonthEquivalent: 1450 },
+      ],
+    },
+    pricingNote: 'All brand same price',
+    shippingNote: 'Shipping is not free. Transportation charges payable as per actual distance',
+  },
+  'window-ac|1.5': {
+    images: [IMG_V2.acWindow1_5],
+    pricing: {
+      monthly: 3250,
+      quarterly: 13000,
+      fourMonth: 13000,
+      halfYearly: 14500,
+      yearly: 18800,
+      plans: [
+        { label: '4 Months Package', price: 13000, durationMonths: 4, perMonthEquivalent: 3250, isPopular: true },
+        { label: '6 Months Package', price: 14500, durationMonths: 6, perMonthEquivalent: 2417 },
+        { label: '12 Months Package', price: 18800, durationMonths: 12, perMonthEquivalent: 1567 },
+      ],
+    },
+    pricingNote: 'All brand same price',
+    shippingNote: 'Shipping is not free. Transportation charges payable as per actual distance',
+  },
+  'window-ac|2': {
+    images: [IMG_V2.acWindow2],
+    pricing: {
+      monthly: 3500,
+      quarterly: 14000,
+      fourMonth: 14000,
+      halfYearly: 15500,
+      yearly: 19800,
+      plans: [
+        { label: '4 Months Package', price: 14000, durationMonths: 4, perMonthEquivalent: 3500, isPopular: true },
+        { label: '6 Months Package', price: 15500, durationMonths: 6, perMonthEquivalent: 2583 },
+        { label: '12 Months Package', price: 19800, durationMonths: 12, perMonthEquivalent: 1650 },
+      ],
+    },
+    pricingNote: 'All brand same price',
+    shippingNote: 'Shipping is not free. Transportation charges payable as per actual distance',
+  },
+
+  /* ===== Split AC (Row 7-9) ===== */
+  'split-ac|1': {
+    images: [IMG_V2.acSplit1],
+    pricing: {
+      monthly: 3125,
+      quarterly: 12500,
+      fourMonth: 12500,
+      halfYearly: 13500,
+      yearly: 17400,
+      plans: [
+        { label: '4 Months Package', price: 12500, durationMonths: 4, perMonthEquivalent: 3125, isPopular: true },
+        { label: '6 Months Package', price: 13500, durationMonths: 6, perMonthEquivalent: 2250 },
+        { label: '12 Months Package', price: 17400, durationMonths: 12, perMonthEquivalent: 1450 },
+      ],
+    },
+    shippingNote: 'Shipping is not free. Transportation charges payable as per actual distance',
+  },
+  'split-ac|1.5': {
+    images: [IMG_V2.acSplit1_5],
+    pricing: {
+      monthly: 3250,
+      quarterly: 13000,
+      fourMonth: 13000,
+      halfYearly: 14500,
+      yearly: 18800,
+      plans: [
+        { label: '4 Months Package', price: 13000, durationMonths: 4, perMonthEquivalent: 3250, isPopular: true },
+        { label: '6 Months Package', price: 14500, durationMonths: 6, perMonthEquivalent: 2417 },
+        { label: '12 Months Package', price: 18800, durationMonths: 12, perMonthEquivalent: 1567 },
+      ],
+    },
+    shippingNote: 'Shipping is not free. Transportation charges payable as per actual distance',
+  },
+  'split-ac|2': {
+    images: [IMG_V2.acSplit2],
+    pricing: {
+      monthly: 3500,
+      quarterly: 14000,
+      fourMonth: 14000,
+      halfYearly: 15500,
+      yearly: 19800,
+      plans: [
+        { label: '4 Months Package', price: 14000, durationMonths: 4, perMonthEquivalent: 3500, isPopular: true },
+        { label: '6 Months Package', price: 15500, durationMonths: 6, perMonthEquivalent: 2583 },
+        { label: '12 Months Package', price: 19800, durationMonths: 12, perMonthEquivalent: 1650 },
+      ],
+    },
+    shippingNote: 'Shipping is not free. Transportation charges payable as per actual distance',
+  },
+
+  /* ===== Split Inverter AC (Row 11-13) ===== */
+  'inverter-ac|1': {
+    images: [IMG_V2.acSplit1],
+    pricing: {
+      monthly: 4125,
+      quarterly: 16500,
+      fourMonth: 16500,
+      halfYearly: 18500,
+      yearly: 20500,
+      plans: [
+        { label: '4 Months Package', price: 16500, durationMonths: 4, perMonthEquivalent: 4125, isPopular: true },
+        { label: '6 Months Package', price: 18500, durationMonths: 6, perMonthEquivalent: 3083 },
+        { label: '12 Months Package', price: 20500, durationMonths: 12, perMonthEquivalent: 1708 },
+      ],
+    },
+    shippingNote: 'Shipping is not free. Transportation charges payable as per actual distance',
+  },
+  'inverter-ac|1.5': {
+    images: [IMG_V2.acSplit1_5],
+    pricing: {
+      monthly: 4450,
+      quarterly: 17800,
+      fourMonth: 17800,
+      halfYearly: 19600,
+      yearly: 21500,
+      plans: [
+        { label: '4 Months Package', price: 17800, durationMonths: 4, perMonthEquivalent: 4450, isPopular: true },
+        { label: '6 Months Package', price: 19600, durationMonths: 6, perMonthEquivalent: 3267 },
+        { label: '12 Months Package', price: 21500, durationMonths: 12, perMonthEquivalent: 1792 },
+      ],
+    },
+    shippingNote: 'Shipping is not free. Transportation charges payable as per actual distance',
+  },
+  'inverter-ac|2': {
+    images: [IMG_V2.acSplit2],
+    pricing: {
+      monthly: 4650,
+      quarterly: 18600,
+      fourMonth: 18600,
+      halfYearly: 20700,
+      yearly: 23300,
+      plans: [
+        { label: '4 Months Package', price: 18600, durationMonths: 4, perMonthEquivalent: 4650, isPopular: true },
+        { label: '6 Months Package', price: 20700, durationMonths: 6, perMonthEquivalent: 3450 },
+        { label: '12 Months Package', price: 23300, durationMonths: 12, perMonthEquivalent: 1942 },
+      ],
+    },
+    shippingNote: 'Shipping is not free. Transportation charges payable as per actual distance',
+  },
+
+  /* ===== Tower AC (Row 16-18) ===== */
+  'tower-ac|2.5': {
+    images: [IMG_V2.acTower2_5],
+    pricing: {
+      daily: 12500,
+      oneDayPriceText: '₹5,000 / Ton / Day',
+      monthly: 24999,
+      twoMonth: 45000,
+      quarterly: 58000,
+      halfYearly: 116000,
+      yearly: 232000,
+      plans: [
+        { label: '1 Day', price: 12500, durationDays: 1, note: '₹5,000/Ton/Day' },
+        { label: '1 Month', price: 24999, durationMonths: 1, isPopular: true },
+        { label: '2 Months', price: 45000, durationMonths: 2, perMonthEquivalent: 22500 },
+        { label: '3 Months', price: 58000, durationMonths: 3, perMonthEquivalent: 19333 },
+      ],
+    },
+    pricingNote: '₹5,000 per ton per day for event / short-term rental',
+  },
+  'tower-ac|3': {
+    images: [IMG_V2.acTower3],
+    pricing: {
+      daily: 15000,
+      oneDayPriceText: '₹5,000 / Ton / Day',
+      monthly: 29999,
+      twoMonth: 49999,
+      quarterly: 63333,
+      halfYearly: 126666,
+      yearly: 253332,
+      plans: [
+        { label: '1 Day', price: 15000, durationDays: 1, note: '₹5,000/Ton/Day' },
+        { label: '1 Month', price: 29999, durationMonths: 1, isPopular: true },
+        { label: '2 Months', price: 49999, durationMonths: 2, perMonthEquivalent: 25000 },
+        { label: '3 Months', price: 63333, durationMonths: 3, perMonthEquivalent: 21111 },
+      ],
+    },
+    pricingNote: '₹5,000 per ton per day for event / short-term rental',
+  },
+  'tower-ac|4': {
+    images: [IMG_V2.acTower4],
+    pricing: {
+      daily: 20000,
+      oneDayPriceText: '₹5,000 / Ton / Day',
+      monthly: 33999,
+      twoMonth: 55999,
+      quarterly: 65999,
+      halfYearly: 131998,
+      yearly: 263996,
+      plans: [
+        { label: '1 Day', price: 20000, durationDays: 1, note: '₹5,000/Ton/Day' },
+        { label: '1 Month', price: 33999, durationMonths: 1, isPopular: true },
+        { label: '2 Months', price: 55999, durationMonths: 2, perMonthEquivalent: 28000 },
+        { label: '3 Months', price: 65999, durationMonths: 3, perMonthEquivalent: 22000 },
+      ],
+    },
+    pricingNote: '₹5,000 per ton per day for event / short-term rental',
+  },
+
+  /* ===== Portable AC (Row 19-20) ===== */
+  'portable-ac|1': {
+    images: [IMG_V2.acPortable1],
+    pricing: {
+      daily: 2000,
+      oneDayPriceText: '₹2,000 / Day',
+      monthly: 3750,
+      quarterly: 15000,
+      fourMonth: 15000,
+      halfYearly: 22500,
+      yearly: 28500,
+      plans: [
+        { label: '1 Day', price: 2000, durationDays: 1 },
+        { label: '4 Months Package', price: 15000, durationMonths: 4, perMonthEquivalent: 3750, isPopular: true },
+        { label: '6 Months Package', price: 22500, durationMonths: 6, perMonthEquivalent: 3750 },
+        { label: '12 Months Package', price: 28500, durationMonths: 12, perMonthEquivalent: 2375 },
+      ],
+    },
+    shippingNote: 'Transportation not included',
+  },
+  'portable-ac|1.5': {
+    images: [IMG_V2.acPortable1_5],
+    pricing: {
+      daily: 2500,
+      oneDayPriceText: '₹2,500 / Day',
+      monthly: 4375,
+      quarterly: 17500,
+      fourMonth: 17500,
+      halfYearly: 25500,
+      yearly: 29500,
+      plans: [
+        { label: '1 Day', price: 2500, durationDays: 1 },
+        { label: '4 Months Package', price: 17500, durationMonths: 4, perMonthEquivalent: 4375, isPopular: true },
+        { label: '6 Months Package', price: 25500, durationMonths: 6, perMonthEquivalent: 4250 },
+        { label: '12 Months Package', price: 29500, durationMonths: 12, perMonthEquivalent: 2458 },
+      ],
+    },
+    shippingNote: 'Transportation not included',
+  },
+
+  /* ===== Cassette AC (Row 21-23) ===== */
+  'cassette-ac|2': {
+    images: [IMG_V2.acCassette2],
+    pricing: {
+      monthly: 30999,
+      twoMonth: 40000,
+      quarterly: 60999,
+      halfYearly: 60999,
+      yearly: 121998,
+      plans: [
+        { label: '1 Month', price: 30999, durationMonths: 1, isPopular: true },
+        { label: '2 Months Package', price: 40000, durationMonths: 2, perMonthEquivalent: 20000 },
+        { label: '3 Months Package', price: 60999, durationMonths: 3, perMonthEquivalent: 20333 },
+      ],
+    },
+    installationNote: 'Installation included',
+  },
+  'cassette-ac|3': {
+    images: [IMG_V2.acCassette3],
+    pricing: {
+      monthly: 35999,
+      twoMonth: 45000,
+      quarterly: 65999,
+      halfYearly: 65999,
+      yearly: 131998,
+      plans: [
+        { label: '1 Month', price: 35999, durationMonths: 1, isPopular: true },
+        { label: '2 Months Package', price: 45000, durationMonths: 2, perMonthEquivalent: 22500 },
+        { label: '3 Months Package', price: 65999, durationMonths: 3, perMonthEquivalent: 21999 },
+      ],
+    },
+    installationNote: 'Installation included',
+  },
+  'cassette-ac|4': {
+    images: [IMG_V2.acCassette4],
+    pricing: {
+      monthly: 40999,
+      twoMonth: 50000,
+      quarterly: 69000,
+      halfYearly: 69000,
+      yearly: 138000,
+      plans: [
+        { label: '1 Month', price: 40999, durationMonths: 1, isPopular: true },
+        { label: '2 Months Package', price: 50000, durationMonths: 2, perMonthEquivalent: 25000 },
+        { label: '3 Months Package', price: 69000, durationMonths: 3, perMonthEquivalent: 23000 },
+      ],
+    },
+    installationNote: 'Installation included',
+  },
+
+  /* ===== Air Coolers (Row 28-33) ===== */
+  'desert-cooler|20': {
+    images: [IMG_V2.cooler20L, IMG_V2.cooler20L_alt],
+    pricing: {
+      daily: 300,
+      monthly: 1000,
+      quarterly: 3000,
+      fourMonth: 3000,
+      halfYearly: 4800,
+      yearly: 6200,
+      plans: [
+        { label: '1 Day', price: 300, durationDays: 1 },
+        { label: '1 Month', price: 1000, durationMonths: 1 },
+        { label: '4 Months Package', price: 3000, durationMonths: 4, perMonthEquivalent: 750, isPopular: true },
+        { label: '6 Months Package', price: 4800, durationMonths: 6, perMonthEquivalent: 800 },
+        { label: '12 Months Package', price: 6200, durationMonths: 12, perMonthEquivalent: 517 },
+      ],
+    },
+    shippingNote: 'Transportation not included',
+  },
+  'desert-cooler|25': {
+    images: [IMG_V2.cooler25L],
+    pricing: {
+      daily: 400,
+      monthly: 1200,
+      quarterly: 3500,
+      fourMonth: 3500,
+      halfYearly: 5500,
+      yearly: 7200,
+      plans: [
+        { label: '1 Day', price: 400, durationDays: 1 },
+        { label: '1 Month', price: 1200, durationMonths: 1 },
+        { label: '4 Months Package', price: 3500, durationMonths: 4, perMonthEquivalent: 875, isPopular: true },
+        { label: '6 Months Package', price: 5500, durationMonths: 6, perMonthEquivalent: 917 },
+        { label: '12 Months Package', price: 7200, durationMonths: 12, perMonthEquivalent: 600 },
+      ],
+    },
+    shippingNote: 'Transportation not included',
+  },
+  'desert-cooler|30': {
+    images: [IMG_V2.cooler30L],
+    pricing: {
+      daily: 500,
+      monthly: 1400,
+      quarterly: 4000,
+      fourMonth: 4000,
+      halfYearly: 6000,
+      yearly: 7800,
+      plans: [
+        { label: '1 Day', price: 500, durationDays: 1 },
+        { label: '1 Month', price: 1400, durationMonths: 1 },
+        { label: '4 Months Package', price: 4000, durationMonths: 4, perMonthEquivalent: 1000, isPopular: true },
+        { label: '6 Months Package', price: 6000, durationMonths: 6, perMonthEquivalent: 1000 },
+        { label: '12 Months Package', price: 7800, durationMonths: 12, perMonthEquivalent: 650 },
+      ],
+    },
+    shippingNote: 'Transportation not included',
+  },
+  'desert-cooler|40': {
+    images: [IMG_V2.cooler40L],
+    pricing: {
+      daily: 600,
+      monthly: 1600,
+      quarterly: 4500,
+      fourMonth: 4500,
+      halfYearly: 6500,
+      yearly: 8200,
+      plans: [
+        { label: '1 Day', price: 600, durationDays: 1 },
+        { label: '1 Month', price: 1600, durationMonths: 1 },
+        { label: '4 Months Package', price: 4500, durationMonths: 4, perMonthEquivalent: 1125, isPopular: true },
+        { label: '6 Months Package', price: 6500, durationMonths: 6, perMonthEquivalent: 1083 },
+        { label: '12 Months Package', price: 8200, durationMonths: 12, perMonthEquivalent: 683 },
+      ],
+    },
+    shippingNote: 'Transportation not included',
+  },
+  'desert-cooler|65': {
+    images: [IMG_V2.cooler65L, IMG_V2.cooler65L_alt],
+    pricing: {
+      daily: 700,
+      monthly: 1700,
+      quarterly: 5400,
+      fourMonth: 5400,
+      halfYearly: 6900,
+      yearly: 8500,
+      plans: [
+        { label: '1 Day', price: 700, durationDays: 1 },
+        { label: '1 Month', price: 1700, durationMonths: 1 },
+        { label: '4 Months Package', price: 5400, durationMonths: 4, perMonthEquivalent: 1350, isPopular: true },
+        { label: '6 Months Package', price: 6900, durationMonths: 6, perMonthEquivalent: 1150 },
+        { label: '12 Months Package', price: 8500, durationMonths: 12, perMonthEquivalent: 708 },
+      ],
+    },
+    shippingNote: 'Transportation not included',
+  },
+  'desert-cooler|80': {
+    images: [IMG_V2.cooler80L],
+    pricing: {
+      daily: 800,
+      monthly: 1800,
+      quarterly: 6500,
+      fourMonth: 6500,
+      halfYearly: 7500,
+      yearly: 9500,
+      plans: [
+        { label: '1 Day', price: 800, durationDays: 1 },
+        { label: '1 Month', price: 1800, durationMonths: 1 },
+        { label: '4 Months Package', price: 6500, durationMonths: 4, perMonthEquivalent: 1625, isPopular: true },
+        { label: '6 Months Package', price: 7500, durationMonths: 6, perMonthEquivalent: 1250 },
+        { label: '12 Months Package', price: 9500, durationMonths: 12, perMonthEquivalent: 792 },
+      ],
+    },
+    shippingNote: 'Transportation not included',
+  },
+
+  /* ===== Commercial & Jumbo Coolers (Row 34-37) ===== */
+  'commercial-cooler|80': {
+    images: [IMG_V2.cooler80L, IMG_V2.coolerJumbo],
+    pricing: {
+      daily: 1500,
+      monthly: 4000,
+      quarterly: 8000,
+      fourMonth: 8000,
+      halfYearly: 10500,
+      yearly: 12500,
+      plans: [
+        { label: '1 Day', price: 1500, durationDays: 1 },
+        { label: '1 Month', price: 4000, durationMonths: 1 },
+        { label: '4 Months Package', price: 8000, durationMonths: 4, perMonthEquivalent: 2000, isPopular: true },
+        { label: '6 Months Package', price: 10500, durationMonths: 6, perMonthEquivalent: 1750 },
+        { label: '12 Months Package', price: 12500, durationMonths: 12, perMonthEquivalent: 1042 },
+      ],
+    },
+    shippingNote: 'Transportation not included',
+  },
+  'commercial-cooler|90': {
+    images: [IMG_V2.coolerJumbo],
+    pricing: {
+      daily: 1700,
+      monthly: 4500,
+      quarterly: 9000,
+      fourMonth: 9000,
+      halfYearly: 11000,
+      yearly: 13000,
+      plans: [
+        { label: '1 Day', price: 1700, durationDays: 1 },
+        { label: '1 Month', price: 4500, durationMonths: 1 },
+        { label: '4 Months Package', price: 9000, durationMonths: 4, perMonthEquivalent: 2250, isPopular: true },
+        { label: '6 Months Package', price: 11000, durationMonths: 6, perMonthEquivalent: 1833 },
+        { label: '12 Months Package', price: 13000, durationMonths: 12, perMonthEquivalent: 1083 },
+      ],
+    },
+    shippingNote: 'Transportation not included',
+  },
+  'commercial-cooler|100': {
+    images: [IMG_V2.coolerJumbo],
+    pricing: {
+      daily: 2700,
+      monthly: 5000,
+      quarterly: 10000,
+      fourMonth: 10000,
+      halfYearly: 12500,
+      yearly: 13500,
+      plans: [
+        { label: '1 Day', price: 2700, durationDays: 1 },
+        { label: '1 Month', price: 5000, durationMonths: 1 },
+        { label: '4 Months Package', price: 10000, durationMonths: 4, perMonthEquivalent: 2500, isPopular: true },
+        { label: '6 Months Package', price: 12500, durationMonths: 6, perMonthEquivalent: 2083 },
+        { label: '12 Months Package', price: 13500, durationMonths: 12, perMonthEquivalent: 1125 },
+      ],
+    },
+    shippingNote: 'Transportation not included',
+  },
+  'commercial-cooler|120': {
+    images: [IMG_V2.coolerJumbo],
+    pricing: {
+      daily: 3000,
+      monthly: 5500,
+      quarterly: 11000,
+      fourMonth: 11000,
+      halfYearly: 13000,
+      yearly: 14000,
+      plans: [
+        { label: '1 Day', price: 3000, durationDays: 1 },
+        { label: '1 Month', price: 5500, durationMonths: 1 },
+        { label: '4 Months Package', price: 11000, durationMonths: 4, perMonthEquivalent: 2750, isPopular: true },
+        { label: '6 Months Package', price: 13000, durationMonths: 6, perMonthEquivalent: 2167 },
+        { label: '12 Months Package', price: 14000, durationMonths: 12, perMonthEquivalent: 1167 },
+      ],
+    },
+    shippingNote: 'Transportation not included',
+  },
+};
+
+function getActiveProductConfig(sub: string, capacityV: number): ActiveProductConfig | null {
+  return ACTIVE_PRODUCTS[`${sub}|${capacityV}`] ?? null;
+}
+
+/* ===========================================================================
  *   CATALOG — drives the auto-generated PRODUCTS array.
  *   =========================================================================
  *
@@ -285,23 +845,19 @@ interface Catalog {
 const CATALOG: Catalog[] = [
   /* ===== 1. Air Conditioners ===== */
   { category: 'air-conditioners', sub: 'window-ac', label: 'Window AC', type: 'Window AC', img: IMG.acWindow, img2: IMG.acFallback, energy: '3 Star', warranty: '1 Year',
-    caps: [{ v: 0.75, l: '0.75 Ton' }, { v: 1, l: '1 Ton' }, { v: 1.5, l: '1.5 Ton' }, { v: 2, l: '2 Ton' }],
+    caps: [{ v: 1, l: '1 Ton' }, { v: 1.5, l: '1.5 Ton' }, { v: 2, l: '2 Ton' }],
     brands: ['Voltas', 'LG', 'Samsung', 'Daikin', 'Blue Star', 'Hitachi', 'Panasonic', 'Carrier', 'Lloyd', 'Whirlpool'],
     features: ['Turbo cooling', 'Anti-bacteria filter', 'Eco-friendly R-32 refrigerant', 'Sleep mode', 'Auto restart'] },
   { category: 'air-conditioners', sub: 'split-ac', label: 'Split AC', type: 'Split AC', img: IMG.acSplit, img2: IMG.acFallback, energy: '5 Star', warranty: '1 Year',
-    caps: [{ v: 1, l: '1 Ton' }, { v: 1.5, l: '1.5 Ton' }, { v: 2, l: '2 Ton' }, { v: 3, l: '3 Ton' }],
+    caps: [{ v: 1, l: '1 Ton' }, { v: 1.5, l: '1.5 Ton' }, { v: 2, l: '2 Ton' }],
     brands: ['Voltas', 'LG', 'Samsung', 'Daikin', 'Blue Star', 'Hitachi', 'Panasonic', 'Carrier', 'Lloyd', 'Whirlpool'],
     features: ['Wi-Fi enabled', 'Convertible modes', 'Anti-corrosion copper condenser', 'Turbo cooling', 'Self-clean'] },
-  { category: 'air-conditioners', sub: 'inverter-ac', label: 'Inverter Split AC', type: 'Inverter Split AC', img: IMG.acInverter, img2: IMG.acFallback, energy: '5 Star', warranty: '1 Year',
+  { category: 'air-conditioners', sub: 'inverter-ac', label: 'Split Inverter AC', type: 'Split Inverter AC', img: IMG.acInverter, img2: IMG.acFallback, energy: '5 Star', warranty: '1 Year',
     caps: [{ v: 1, l: '1 Ton' }, { v: 1.5, l: '1.5 Ton' }, { v: 2, l: '2 Ton' }],
     brands: ['Voltas', 'LG', 'Samsung', 'Daikin', 'Blue Star', 'Hitachi', 'Panasonic', 'Carrier', 'Lloyd', 'Whirlpool'],
     features: ['Inverter compressor', '5 Star energy rating', '10-year compressor warranty', 'Wi-Fi smart control', 'Silent operation'] },
-  { category: 'air-conditioners', sub: 'non-inverter-ac', label: 'Non-Inverter AC', type: 'Non-Inverter AC', img: IMG.acNonInverter, img2: IMG.acFallback, energy: '3 Star', warranty: '1 Year',
-    caps: [{ v: 1, l: '1 Ton' }, { v: 1.5, l: '1.5 Ton' }, { v: 2, l: '2 Ton' }],
-    brands: ['Voltas', 'LG', 'Samsung', 'Daikin', 'Blue Star', 'Hitachi'],
-    features: ['Fixed speed compressor', 'Eco mode', 'Sleep mode', 'Anti-bacteria filter', 'Turbo cooling'] },
   { category: 'air-conditioners', sub: 'tower-ac', label: 'Tower AC', type: 'Commercial Tower AC', img: IMG.acTower, img2: IMG.acFallback, energy: '3 Star', warranty: '1 Year',
-    caps: [{ v: 2, l: '2 Ton' }, { v: 2.5, l: '2.5 Ton' }, { v: 3, l: '3 Ton' }, { v: 4, l: '4 Ton' }],
+    caps: [{ v: 2.5, l: '2.5 Ton' }, { v: 3, l: '3 Ton' }, { v: 4, l: '4 Ton' }],
     brands: ['Voltas', 'LG', 'Daikin', 'Blue Star', 'Hitachi', 'Carrier'],
     features: ['Floor-standing design', 'Wide air throw', 'Cools large halls', 'Heavy-duty compressor', 'Remote control'] },
   { category: 'air-conditioners', sub: 'portable-ac', label: 'Portable AC', type: 'Portable AC', img: IMG.acPortable, img2: IMG.acFallback, energy: '3 Star', warranty: '1 Year',
@@ -312,10 +868,6 @@ const CATALOG: Catalog[] = [
     caps: [{ v: 2, l: '2 Ton' }, { v: 3, l: '3 Ton' }, { v: 4, l: '4 Way Cassette' }],
     brands: ['Daikin', 'LG', 'Voltas', 'Blue Star', 'Hitachi', 'Carrier'],
     features: ['4-way air swing', 'Ceiling-mounted', 'Wide airflow coverage', 'Inverter compressor', 'Group control'] },
-  { category: 'air-conditioners', sub: 'ductable-ac', label: 'Ductable AC', type: 'Ductable AC', img: IMG.acDuctable, img2: IMG.acFallback, energy: '3 Star', warranty: '1 Year',
-    caps: [{ v: 2, l: '2 Ton' }, { v: 3, l: '3 Ton' }, { v: 4, l: '4 Ton' }],
-    brands: ['Daikin', 'LG', 'Voltas', 'Blue Star', 'Hitachi', 'Carrier'],
-    features: ['Ducted installation', 'Commercial-grade', 'Quiet operation', 'Remote monitoring', 'Heavy-duty build'] },
 
   /* ===== 2. Air Coolers ===== */
   { category: 'air-coolers', sub: 'personal-cooler', label: 'Personal Cooler', type: 'Personal Air Cooler', img: IMG.cooler, img2: IMG.cooler, energy: '5 Star', warranty: '1 Year',
@@ -323,9 +875,7 @@ const CATALOG: Catalog[] = [
     brands: ['Symphony', 'Bajaj', 'Crompton', 'Havells', 'Kenstar', 'Orient'],
     features: ['Compact design', 'Low power', 'Honeycomb pads', 'Castor wheels', 'Ice chamber'] },
   { category: 'air-coolers', sub: 'desert-cooler', label: 'Desert Cooler', type: 'Desert Air Cooler', img: IMG.cooler, img2: IMG.cooler, energy: '4 Star', warranty: '1 Year',
-    caps: [{ v: 20, l: '20L' }, { v: 25, l: '25L' }, { v: 35, l: '35L' }, { v: 40, l: '40L' },
-           { v: 45, l: '45L' }, { v: 50, l: '50L' }, { v: 60, l: '60L' }, { v: 65, l: '65L' },
-           { v: 75, l: '75L' }, { v: 90, l: '90L' }, { v: 120, l: '120L' }, { v: 150, l: '150L' }],
+    caps: [{ v: 20, l: '20L' }, { v: 25, l: '25L' }, { v: 30, l: '30L' }, { v: 40, l: '40L' }, { v: 65, l: '65L' }, { v: 80, l: '80L' }],
     brands: ['Symphony', 'Bajaj', 'Crompton', 'Havells', 'Kenstar', 'Orient'],
     features: ['High air delivery', 'Wood-wool cooling pads', 'Large tank', 'Auto-fill option', 'Inverter compatible'] },
   { category: 'air-coolers', sub: 'tower-cooler', label: 'Tower Cooler', type: 'Tower Cooler', img: IMG.cooler, img2: IMG.cooler, energy: '4 Star', warranty: '1 Year',
@@ -336,8 +886,8 @@ const CATALOG: Catalog[] = [
     caps: [{ v: 30, l: 'Plastic Window' }, { v: 50, l: 'Metal Window' }, { v: 70, l: 'Metal Window+' }],
     brands: ['Symphony', 'Bajaj', 'Crompton', 'Havells', 'Orient'],
     features: ['Window mounting', 'Powerful airflow', 'Durable body', 'Easy maintenance', 'Multiple speed'] },
-  { category: 'air-coolers', sub: 'commercial-cooler', label: 'Commercial Cooler', type: 'Commercial Air Cooler', img: IMG.cooler, img2: IMG.cooler, energy: '3 Star', warranty: '1 Year',
-    caps: [{ v: 100, l: 'Jumbo' }, { v: 150, l: 'Industrial' }],
+  { category: 'air-coolers', sub: 'commercial-cooler', label: 'Commercial Jumbo Cooler', type: 'Commercial Jumbo Air Cooler', img: IMG.cooler, img2: IMG.cooler, energy: '3 Star', warranty: '1 Year',
+    caps: [{ v: 80, l: 'Jumbo 80L' }, { v: 90, l: 'Jumbo 90L' }, { v: 100, l: 'Jumbo 100L' }, { v: 120, l: 'Jumbo 120L' }],
     brands: ['Symphony', 'Bajaj', 'Crompton', 'Havells'],
     features: ['High-capacity cooling', 'Industrial-grade', 'Wide coverage', 'Heavy-duty motor', 'Continuous operation'] },
   { category: 'air-coolers', sub: 'smart-air-cooler', label: 'Smart Air Cooler', type: 'Smart Air Cooler', img: IMG.cooler, img2: IMG.cooler, energy: '4 Star', warranty: '1 Year',
@@ -585,19 +1135,28 @@ function buildProducts(): Product[] {
       for (const brand of brandsForCombo) {
         counter++;
         const id = `p-${String(counter).padStart(4, '0')}`;
-        const monthly = monthlyPrice(cat.category, cap.v);
-        const pricing = {
-          monthly,
-          quarterly: quarterlyFromMonthly(monthly),
-          halfYearly: halfYearlyFromMonthly(monthly),
-          yearly: yearlyFromMonthly(monthly),
-        };
+        const activeConfig = getActiveProductConfig(cat.sub, cap.v);
+        const isComingSoon = !activeConfig;
+        const inStock = Boolean(activeConfig);
+        const images = activeConfig ? activeConfig.images : [cat.img, cat.img2];
+        const pricing: ProductPricing = activeConfig
+          ? activeConfig.pricing
+          : {
+              monthly: 0,
+              quarterly: 0,
+              halfYearly: 0,
+              yearly: 0,
+              plans: [],
+            };
 
         let slug = slugifyProduct(brand, `${cap.l} ${cat.label}`);
         if (seenSlugs.has(slug)) slug = `${slug}-${counter}`;
         seenSlugs.add(slug);
 
         const name = `${brand} ${cap.l} ${cat.label}`;
+
+        const deposit = 0;
+        const depositCopy = 'zero deposit';
 
         out.push({
           id,
@@ -606,9 +1165,13 @@ function buildProducts(): Product[] {
           category: cat.category as Product['category'],
           subCategory: cat.sub,
           brand,
-          images: [cat.img, cat.img2],
-          description: `${cap.l} ${cat.type} from ${brand} — reliable rental-grade appliance with warranty, charges applicable on delivery and installation; zero deposit.`,
-          longDescription: `This ${brand} ${cap.l} ${cat.type.toLowerCase()} is curated for AC Cooler on Rent customers looking for hassle-free monthly rentals. ${cat.features.slice(0, 4).join('; ')}. Every rental includes charges applicable on delivery and installation; full warranty coverage during the rental period.`,
+          images,
+          description: isComingSoon
+            ? `${cap.l} ${cat.type} from ${brand} — Coming Soon! Online bookings and enquiries will open soon.`
+            : `${cap.l} ${cat.type} from ${brand} — reliable rental-grade appliance with warranty; ${activeConfig?.shippingNote || 'transportation charges applicable'}; ${depositCopy}.`,
+          longDescription: isComingSoon
+            ? `This ${brand} ${cap.l} ${cat.type.toLowerCase()} is coming soon to AC Cooler on Rent. Stay tuned for package pricing and availability.`
+            : `This ${brand} ${cap.l} ${cat.type.toLowerCase()} is curated for AC Cooler on Rent customers looking for hassle-free rentals. ${cat.features.slice(0, 4).join('; ')}. ${activeConfig?.shippingNote ? activeConfig.shippingNote + '. ' : ''}${activeConfig?.installationNote ? activeConfig.installationNote + '. ' : ''}Full warranty coverage during the rental period.`,
           specifications: {
             Brand: brand,
             Type: cat.type,
@@ -618,10 +1181,14 @@ function buildProducts(): Product[] {
             Color: 'White',
           },
           pricing,
-          deposit: 0,
+          deposit,
           rating: 4.4 + ((counter * 7) % 6) * 0.1,
           reviewCount: 80 + (counter % 9) * 53,
-          inStock: true,
+          inStock,
+          comingSoon: isComingSoon,
+          pricingNote: activeConfig?.pricingNote,
+          shippingNote: activeConfig?.shippingNote,
+          installationNote: activeConfig?.installationNote,
           tags: [
             cat.sub.replace(/-/g, ' '),
             cap.l.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
@@ -702,15 +1269,15 @@ export const SERVICES: Service[] = [
     subCategory: 'gas-refill',
     description: 'AC gas refill with leak detection - R22, R32, R410A.',
     longDescription:
-      'Restore your AC\'s cooling performance with our professional gas refill service. Includes comprehensive leak detection, pressure testing, and use of genuine refrigerants (R-22, R-32, R-410A).',
-    startingPrice: 1499,
+      'Restore your AC\'s cooling performance with our professional gas refill service. Includes comprehensive leak detection, pressure testing, and use of genuine refrigerants (R-22 at ₹2,499, R-32/R-410A at ₹2,849).',
+    startingPrice: 2499,
     images: [
       '/images/newproductimages/ac-gas-refill.jpeg',
     ],
     features: [
-      'Genuine refrigerant used',
+      'R22 Gas Refill: ₹2,499',
+      'R32 & R410A Gas Refill: ₹2,849',
       'Leak detection included',
-      'All gas types (R22, R32, R410A)',
       'Pressure testing',
       '30-day cooling warranty',
     ],
@@ -721,26 +1288,26 @@ export const SERVICES: Service[] = [
   },
   {
     id: 'svc-004',
-    slug: 'ac-deep-cleaning',
-    name: 'AC Deep Cleaning Service',
+    slug: 'ac-water-leakage',
+    name: 'AC Water Leakage & Repair',
     category: 'ac',
-    subCategory: 'deep-cleaning',
-    description: 'Complete jet-wash cleaning for split & window AC.',
+    subCategory: 'repair',
+    description: 'AC water leakage diagnosis and deep servicing.',
     longDescription:
-      'Restore cooling efficiency and improve air quality with our deep cleaning service. Includes complete disassembly, jet washing of coils, blower, and filters, plus anti-bacterial spray treatment.',
-    startingPrice: 499,
+      'Fix dripping AC water, drain line blockage, tray cracks, and ice formation issues. Complete jet-wash cleaning, pipe unblocking, and leveling inspection included.',
+    startingPrice: 349,
     images: [
       '/images/newproductimages/ac-deep-clean.jpeg',
     ],
     features: [
-      'Complete disassembly',
-      'High-pressure jet washing',
-      'Anti-bacterial treatment',
-      'Filter cleaning/replacement',
-      'Improves cooling by up to 30%',
+      'Water leakage inspection & resolution from ₹349',
+      'Drain line unblocking & tray cleaning',
+      'Jet wash and anti-bacterial treatment',
+      'Prevents ceiling and wall water damage',
+      '30-day service warranty',
     ],
     duration: '60-90 minutes',
-    warranty: '14 days',
+    warranty: '30 days',
     rating: 4.8,
     reviewCount: 923,
   },
@@ -750,19 +1317,19 @@ export const SERVICES: Service[] = [
     name: 'AC Annual Maintenance Contract (AMC)',
     category: 'ac',
     subCategory: 'amc',
-    description: 'Yearly AMC - unlimited service calls + free gas top-up.',
+    description: 'Yearly Home AMC: 1 Ton ₹4,750 | 1.5 Ton ₹5,750 | 2 Ton ₹6,750.',
     longDescription:
-      'Get complete peace of mind with our Annual Maintenance Contract. Includes 4 scheduled services, unlimited breakdown calls, free gas top-up once a year, and priority service. Best value for AC owners.',
-    startingPrice: 2499,
+      'Get complete peace of mind with our 1-year Home AC Annual Maintenance Contract: 1 Ton at ₹4,750, 1.5 Ton at ₹5,750, 2 Ton at ₹6,750. For commercial, industrial, or multiple ACs, connect directly with our team for custom quotations.',
+    startingPrice: 4750,
     images: [
       '/images/newproductimages/ac-annual-maintainace.jpeg',
     ],
     features: [
-      '4 scheduled services per year',
-      'Unlimited breakdown visits',
-      'Free gas top-up (1 time)',
-      'Priority same-day service',
-      'Up to 20% off on parts',
+      '1 Ton AC Home AMC: ₹4,750 / year',
+      '1.5 Ton AC Home AMC: ₹5,750 / year',
+      '2 Ton AC Home AMC: ₹6,750 / year',
+      'Commercial & Industrial AMC: Contact Us',
+      'Comprehensive scheduled services + priority breakdown support',
     ],
     duration: '12 months',
     warranty: 'Full year',
@@ -771,6 +1338,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: 'svc-006',
+    comingSoon: true,
     slug: 'fridge-repair',
     name: 'Fridge Repair Service',
     category: 'fridge',
@@ -778,7 +1346,7 @@ export const SERVICES: Service[] = [
     description: 'Expert fridge repair - cooling, leakage, electrical issues.',
     longDescription:
       'Expert diagnosis and repair for all refrigerator problems - not cooling, water leakage, excessive noise, electrical issues, compressor faults. All brands serviced.',
-    startingPrice: 299,
+    startingPrice: 0,
     images: [
       'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?w=800&q=80',
     ],
@@ -796,6 +1364,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: 'svc-007',
+    comingSoon: true,
     slug: 'fridge-gas-refill',
     name: 'Fridge Gas Refill',
     category: 'fridge',
@@ -803,7 +1372,7 @@ export const SERVICES: Service[] = [
     description: 'Refrigerant gas refill with leak detection.',
     longDescription:
       'Restore your refrigerator\'s cooling performance with our gas refill service. Includes leak detection, capillary replacement if needed, and use of genuine refrigerants.',
-    startingPrice: 1999,
+    startingPrice: 0,
     images: [
       'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?w=800&q=80',
     ],
@@ -821,6 +1390,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: 'svc-008',
+    comingSoon: true,
     slug: 'fridge-deep-cleaning',
     name: 'Fridge Deep Cleaning',
     category: 'fridge',
@@ -828,7 +1398,7 @@ export const SERVICES: Service[] = [
     description: 'Complete fridge cleaning with defrosting.',
     longDescription:
       'Complete fridge deep cleaning service - defrost, remove all shelves, sanitize, deodorize, and reassemble. Improves hygiene and reduces electricity consumption.',
-    startingPrice: 399,
+    startingPrice: 0,
     images: [
       'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?w=800&q=80',
     ],
@@ -848,6 +1418,7 @@ export const SERVICES: Service[] = [
   /* ===== Air Coolers ===== */
   {
     id: 'svc-clr-001',
+    comingSoon: true,
     slug: 'air-cooler-repair',
     name: 'Air Cooler Repair Service',
     category: 'air-coolers',
@@ -855,7 +1426,7 @@ export const SERVICES: Service[] = [
     description: 'Expert air cooler repair for all brands — same day service.',
     longDescription:
       'Our technicians diagnose and fix all air cooler issues — pump failure, motor issues, water leakage, cooling problems, and more. Service warranty included.',
-    startingPrice: 249,
+    startingPrice: 0,
     images: ['/images/newproductimages/ac-cooler-appliance.jpeg'],
     features: [
       'Same day service available',
@@ -871,6 +1442,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: 'svc-clr-002',
+    comingSoon: true,
     slug: 'air-cooler-deep-cleaning',
     name: 'Air Cooler Deep Cleaning Service',
     category: 'air-coolers',
@@ -878,7 +1450,7 @@ export const SERVICES: Service[] = [
     description: 'Complete descaling and pad cleaning for air coolers.',
     longDescription:
       "Restore your air cooler’s cooling efficiency with our deep cleaning service. Includes complete disassembly, pump cleaning, motor check, and pad replacement if needed.",
-    startingPrice: 399,
+    startingPrice: 0,
     images: ['/images/newproductimages/ac-cooler-appliance.jpeg'],
     features: [
       'Complete pump descaling',
@@ -896,6 +1468,7 @@ export const SERVICES: Service[] = [
   /* ===== Washing Machines ===== */
   {
     id: 'svc-wm-001',
+    comingSoon: true,
     slug: 'washing-machine-repair',
     name: 'Washing Machine Repair Service',
     category: 'washing-machines',
@@ -903,7 +1476,7 @@ export const SERVICES: Service[] = [
     description: 'Expert washing machine repair for all brands and types.',
     longDescription:
       'Diagnosis and repair for all washing machine issues — drainage problems, spin failure, water leakage, electrical faults, and more. Front-load, top-load, and semi-automatic all serviced.',
-    startingPrice: 349,
+    startingPrice: 0,
     images: ['/images/newproductimages/washing-machine.jpeg'],
     features: [
       'Same day service',
@@ -919,6 +1492,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: 'svc-wm-002',
+    comingSoon: true,
     slug: 'washing-machine-deep-cleaning',
     name: 'Washing Machine Deep Cleaning',
     category: 'washing-machines',
@@ -926,7 +1500,7 @@ export const SERVICES: Service[] = [
     description: 'Drum and pipe descaling for fresh, hygienic laundry.',
     longDescription:
       'Remove limescale, detergent residue, and bacteria from your washing machine drum, pipes, and filter. Improves wash quality and extends machine life.',
-    startingPrice: 599,
+    startingPrice: 0,
     images: ['/images/newproductimages/washing-machine.jpeg'],
     features: [
       'Drum descaling',
@@ -942,6 +1516,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: 'svc-wm-003',
+    comingSoon: true,
     slug: 'washing-machine-installation',
     name: 'Washing Machine Installation',
     category: 'washing-machines',
@@ -949,7 +1524,7 @@ export const SERVICES: Service[] = [
     description: 'Professional washing machine installation and setup.',
     longDescription:
       'Complete installation service including water inlet connection, drainage setup, leveling, electrical connection, and test run.',
-    startingPrice: 299,
+    startingPrice: 0,
     images: ['/images/newproductimages/washing-machine.jpeg'],
     features: [
       'Water inlet connection',
@@ -967,6 +1542,7 @@ export const SERVICES: Service[] = [
   /* ===== Inverters ===== */
   {
     id: 'svc-inv-001',
+    comingSoon: true,
     slug: 'inverter-repair',
     name: 'Inverter Repair Service',
     category: 'inverters',
@@ -974,7 +1550,7 @@ export const SERVICES: Service[] = [
     description: 'Expert inverter repair for all brands and capacities.',
     longDescription:
       'Complete diagnosis and repair of home and commercial inverters — including power issues, charging faults, display problems, and component failures.',
-    startingPrice: 399,
+    startingPrice: 0,
     images: ['/images/newproductimages/inverter-appliance.jpeg'],
     features: [
       'All brands serviced',
@@ -990,6 +1566,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: 'svc-inv-002',
+    comingSoon: true,
     slug: 'inverter-installation',
     name: 'Inverter Installation Service',
     category: 'inverters',
@@ -997,7 +1574,7 @@ export const SERVICES: Service[] = [
     description: 'Professional inverter setup with battery and wiring.',
     longDescription:
       'Complete inverter installation including battery connection, wiring, safety checks, and configuration for optimal performance.',
-    startingPrice: 499,
+    startingPrice: 0,
     images: ['/images/newproductimages/inverter-appliance.jpeg'],
     features: [
       'Battery installation',
@@ -1013,6 +1590,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: 'svc-inv-003',
+    comingSoon: true,
     slug: 'inverter-battery-replacement',
     name: 'Inverter Battery Replacement',
     category: 'inverters',
@@ -1020,7 +1598,7 @@ export const SERVICES: Service[] = [
     description: 'Battery swap with proper disposal of old batteries.',
     longDescription:
       'Replace your old or weak inverter battery with a new one. Includes safe disposal of old battery, proper connections, water top-up for tubular batteries, and warranty registration.',
-    startingPrice: 1499,
+    startingPrice: 0,
     images: ['/images/newproductimages/inverter-appliance.jpeg'],
     features: [
       'Old battery disposal',
@@ -1038,6 +1616,7 @@ export const SERVICES: Service[] = [
   /* ===== Geysers ===== */
   {
     id: 'svc-gy-001',
+    comingSoon: true,
     slug: 'geyser-repair',
     name: 'Geyser Repair Service',
     category: 'geysers',
@@ -1045,7 +1624,7 @@ export const SERVICES: Service[] = [
     description: 'Expert geyser repair — heating, leakage, electrical issues.',
     longDescription:
       'Complete repair service for instant, storage, gas, and solar geysers. Fixes heating issues, water leakage, thermostat problems, and electrical faults.',
-    startingPrice: 299,
+    startingPrice: 0,
     images: ['/images/newproductimages/gyser%20repair.jpeg'],
     features: [
       'All geyser types',
@@ -1061,6 +1640,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: 'svc-gy-002',
+    comingSoon: true,
     slug: 'geyser-installation',
     name: 'Geyser Installation Service',
     category: 'geysers',
@@ -1068,7 +1648,7 @@ export const SERVICES: Service[] = [
     description: 'Professional wall-mount geyser installation.',
     longDescription:
       'Safe wall-mount installation with proper plumbing connections, electrical wiring, and pressure relief valve setup. Includes bracket fitting and water line connections.',
-    startingPrice: 599,
+    startingPrice: 0,
     images: ['/images/newproductimages/geysers-appliance.jpeg'],
     features: [
       'Wall mounting',
@@ -1084,6 +1664,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: 'svc-gy-003',
+    comingSoon: true,
     slug: 'geyser-descaling',
     name: 'Geyser Descaling Service',
     category: 'geysers',
@@ -1091,7 +1672,7 @@ export const SERVICES: Service[] = [
     description: 'Remove limescale buildup for efficient heating.',
     longDescription:
       'Professional descaling of storage geysers to remove mineral buildup, improve heating efficiency, and extend tank life. Includes anode rod check.',
-    startingPrice: 449,
+    startingPrice: 0,
     images: ['/images/newproductimages/geysers-appliance.jpeg'],
     features: [
       'Tank descaling',
@@ -1109,6 +1690,7 @@ export const SERVICES: Service[] = [
   /* ===== Water Purifiers ===== */
   {
     id: 'svc-wp-001',
+    comingSoon: true,
     slug: 'water-purifier-filter-change',
     name: 'Water Purifier Filter Change',
     category: 'water-purifiers',
@@ -1116,7 +1698,7 @@ export const SERVICES: Service[] = [
     description: 'RO/UV/UF filter replacement for all brands.',
     longDescription:
       'Genuine filter replacement for all water purifier brands — RO membrane, UV lamp, UF filter, sediment filter, carbon filter. Includes TDS check and sanitization.',
-    startingPrice: 599,
+    startingPrice: 0,
     images: ['/images/newproductimages/waterpurifier-appliance.jpeg'],
     features: [
       'Genuine filters',
@@ -1132,6 +1714,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: 'svc-wp-002',
+    comingSoon: true,
     slug: 'water-purifier-repair',
     name: 'Water Purifier Repair',
     category: 'water-purifiers',
@@ -1139,7 +1722,7 @@ export const SERVICES: Service[] = [
     description: 'RO/UV purifier repair for water leakage, no water, etc.',
     longDescription:
       'Diagnosis and repair of common water purifier issues — no water output, leakage, low pressure, bad taste, electrical faults, pump failure.',
-    startingPrice: 399,
+    startingPrice: 0,
     images: ['/images/newproductimages/waterpurifier-appliance.jpeg'],
     features: [
       'All brands serviced',
@@ -1155,6 +1738,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: 'svc-wp-003',
+    comingSoon: true,
     slug: 'water-purifier-installation',
     name: 'Water Purifier Installation',
     category: 'water-purifiers',
@@ -1162,7 +1746,7 @@ export const SERVICES: Service[] = [
     description: 'Wall-mount RO/UV purifier installation.',
     longDescription:
       'Complete installation including wall mounting, water inlet connection, drain setup, electrical connection, and first-time filter flush.',
-    startingPrice: 499,
+    startingPrice: 0,
     images: ['/images/newproductimages/waterpurifier-appliance.jpeg'],
     features: [
       'Wall mounting',
@@ -1180,6 +1764,7 @@ export const SERVICES: Service[] = [
   /* ===== Microwave & Ovens ===== */
   {
     id: 'svc-mw-001',
+    comingSoon: true,
     slug: 'microwave-repair',
     name: 'Microwave & Oven Repair',
     category: 'microwaves-ovens',
@@ -1187,7 +1772,7 @@ export const SERVICES: Service[] = [
     description: 'Expert repair for microwave, OTG, convection ovens.',
     longDescription:
       'Complete repair for solo, grill, convection microwaves, OTGs, and built-in ovens. Fixes heating issues, sparking, turntable problems, electrical faults.',
-    startingPrice: 349,
+    startingPrice: 0,
     images: ['/images/newproductimages/microwave-appliance.jpeg'],
     features: [
       'All brands & types',
@@ -1203,6 +1788,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: 'svc-mw-002',
+    comingSoon: true,
     slug: 'microwave-deep-cleaning',
     name: 'Microwave Deep Cleaning',
     category: 'microwaves-ovens',
@@ -1210,7 +1796,7 @@ export const SERVICES: Service[] = [
     description: 'Complete interior cleaning for hygiene and odor removal.',
     longDescription:
       'Deep cleaning of microwave interior, cavity, turntable, vents, and filters. Removes grease, food residue, and odors for safe cooking.',
-    startingPrice: 299,
+    startingPrice: 0,
     images: ['/images/newproductimages/microwave-appliance.jpeg'],
     features: [
       'Interior degreasing',
@@ -1228,6 +1814,7 @@ export const SERVICES: Service[] = [
   /* ===== Room Heaters ===== */
   {
     id: 'svc-rh-001',
+    comingSoon: true,
     slug: 'room-heater-repair',
     name: 'Room Heater Repair',
     category: 'room-heaters',
@@ -1235,7 +1822,7 @@ export const SERVICES: Service[] = [
     description: 'Repair for fan, quartz, halogen, oil heaters.',
     longDescription:
       'Expert repair of all room heater types — fan heaters, quartz heaters, halogen heaters, oil-filled radiators, PTC heaters. Fixes heating element issues, thermostat problems, electrical faults.',
-    startingPrice: 299,
+    startingPrice: 0,
     images: ['/images/newproductimages/room-heater-appliance.png'],
     features: [
       'All heater types',
@@ -1251,6 +1838,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: 'svc-rh-002',
+    comingSoon: true,
     slug: 'room-heater-servicing',
     name: 'Room Heater Servicing',
     category: 'room-heaters',
@@ -1258,7 +1846,7 @@ export const SERVICES: Service[] = [
     description: 'Pre-winter servicing and safety checks.',
     longDescription:
       'Complete pre-winter servicing including element check, thermostat calibration, safety switch testing, and deep cleaning. Get your heater winter-ready.',
-    startingPrice: 399,
+    startingPrice: 0,
     images: ['/images/newproductimages/room-heater-appliance.png'],
     features: [
       'Element inspection',
@@ -1276,6 +1864,7 @@ export const SERVICES: Service[] = [
   /* ===== Induction Cooktops ===== */
   {
     id: 'svc-ic-001',
+    comingSoon: true,
     slug: 'induction-repair',
     name: 'Induction Cooktop Repair',
     category: 'induction-cooktops',
@@ -1283,7 +1872,7 @@ export const SERVICES: Service[] = [
     description: 'Repair for single, double, infrared induction cooktops.',
     longDescription:
       'Expert repair for all induction cooktop types — single burner, double burner, infrared, built-in. Fixes heating issues, touch panel problems, electrical faults.',
-    startingPrice: 349,
+    startingPrice: 0,
     images: ['/images/newproductimages/induction%20cooktop.jpeg'],
     features: [
       'All induction types',
@@ -1299,6 +1888,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: 'svc-ic-002',
+    comingSoon: true,
     slug: 'induction-servicing',
     name: 'Induction Cooktop Servicing',
     category: 'induction-cooktops',
@@ -1306,7 +1896,7 @@ export const SERVICES: Service[] = [
     description: 'Deep cleaning and performance check.',
     longDescription:
       'Complete servicing of induction cooktop — glass top polishing, fan cleaning, internal inspection, voltage check. Restores performance and extends life.',
-    startingPrice: 299,
+    startingPrice: 0,
     images: ['/images/newproductimages/induction%20cooktop.jpeg'],
     features: [
       'Glass top polishing',
@@ -1401,7 +1991,7 @@ export const FAQS: FAQ[] = [
     id: 'faq-002',
     question: 'Is there a security deposit?',
     answer:
-      'No! All our products come with zero deposit rental options. You only pay the monthly rent - no hidden charges, no security deposits.',
+      'Most products rent with zero deposit. Refrigerators and washing machines carry a refundable security deposit of ₹2,000, adjusted against any outstanding dues at return. You only pay the rental plus applicable delivery and installation charges — no hidden fees.',
     category: 'rental',
   },
   {
@@ -1593,6 +2183,7 @@ export function getEnquiryTaxonomy(): EnquiryTaxonomy {
   const rentProductMap: Record<string, Set<string>> = {};
 
   for (const p of PRODUCTS) {
+    if (p.comingSoon) continue; // Only active products can generate enquiries
     const sub = p.subCategory;
     if (!rentSubMap[sub]) rentSubMap[sub] = new Set();
     const key = sub;
@@ -1604,6 +2195,7 @@ export function getEnquiryTaxonomy(): EnquiryTaxonomy {
   const serviceProductMap: Record<string, Set<string>> = {};
 
   for (const s of SERVICES) {
+    if (s.comingSoon) continue;
     const sub = s.subCategory;
     if (!serviceSubMap[sub]) serviceSubMap[sub] = new Set();
     const key = sub;
